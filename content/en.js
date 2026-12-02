@@ -867,7 +867,8 @@ export default {
               'Each lab size saves its state and circuit in this browser and restores them when you come back.',
               'Lessons use their own lab and don’t change your saved state.',
               'In each lesson, your **first prediction** is the one that counts in your tally. When you come back to a lesson it is shown, and **{practise}** lets you answer again without changing it.',
-              'Your lesson predictions, your theme, whether you have seen the welcome, whether advanced views are on, and whether global phase is hidden are also stored only in this browser.',
+              'Your lesson predictions are kept only until you close the tab. To keep them, turn on **{rememberProgress}** on the Lessons page: they then stay in this browser on this device until you choose **{forgetProgress}**. On a shared or school device, the next person would see them.',
+              'Your theme, whether you have seen the welcome, whether advanced views are on, and whether global phase is hidden are also stored only in this browser.',
               'Nothing is sent to a server: there are no accounts and no tracking.'
             ]
           }

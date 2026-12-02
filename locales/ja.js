@@ -25,6 +25,7 @@ export default {
   // Help page footer
   'help.version': 'Glass Qubit バージョン {version}',
   'help.changelog': '各バージョンの新機能',
+  'help.sister': '同じラボから：{physica}。時計から相対性理論、膨張する宇宙まで、空間・時間・運動を探るインタラクティブな実験です。',
 
   // Shared pieces
   'list.separator': '、',
@@ -379,7 +380,10 @@ export default {
   'lessons.intro': { other: '1量子ビットから3量子ビットのもつれまで、{count}個の短いレッスンで進む1本の道筋です。各レッスンでは、ラボを準備し、何が起こるかを**予想**してから、実際に試して確かめます。' },
   'lessons.tally': { other: 'あなたの予想: {count}問中{correct}問を1回目で正解。' },
   'lessons.startOver': 'やり直す',
-  'lessons.stored': '予想はこのブラウザにだけ保存されます。',
+  'lessons.remember': 'この端末に予想を保存する',
+  'lessons.sessionPrivacy': '予想はこのタブを閉じるまでだけ保持されます。上の項目を有効にすると、この端末で記憶します。',
+  'lessons.localPrivacy': 'この端末のブラウザー内だけに保存され、どこにも送信されません。共用の端末や学校の端末では、次に使う人にあなたの予想が見えます。終わったら「この端末の進捗を消去する」を選んでください。',
+  'lessons.forget': 'この端末の進捗を消去する',
   'lessons.part': 'パート{part}: {title}',
   'lessons.predictedRight': '予想 ✓',
   'lessons.predictedWrong': '予想 ✗',

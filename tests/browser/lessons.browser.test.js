@@ -117,6 +117,38 @@ describe('lesson flow', () => {
     }
   });
 
+  test('the tally is session-only until the learner opts in, and Forget clears it', async () => {
+    const lesson = LESSONS[0];
+    const { page, errors } = await openPage(`#/lessons/${lesson.id}`);
+    try {
+      await page.locator('.option').first().click();
+      await page.getByRole('link', { name: 'Lessons', exact: true }).first().click();
+      const remember = page.getByRole('checkbox', { name: 'Remember my predictions on this device' });
+      await remember.waitFor({ timeout: 2000 });
+      // Off by default: nothing about the learner is written to the device
+      assert.equal(await remember.isChecked(), false);
+      assert.equal(await page.evaluate(() => localStorage.getItem('quantum-lab-predictions')), null);
+      assert.ok(await page.getByText('kept only until you close this tab').isVisible());
+      assert.equal(await page.getByRole('button', { name: 'Forget progress on this device' }).count(), 0);
+
+      // Opting in saves it on the device, with the Forget control and the shared-device note
+      await remember.check();
+      assert.ok(await page.getByText('On a shared or school device').isVisible());
+      assert.ok(await page.evaluate(() => localStorage.getItem('quantum-lab-predictions')));
+      await page.reload();
+      await page.locator('.tally').waitFor({ timeout: 2000 });
+
+      // Forget removes the tally and the opt-in
+      await page.getByRole('button', { name: 'Forget progress on this device' }).click();
+      assert.equal(await page.locator('.tally').count(), 0);
+      assert.equal(await page.getByRole('checkbox', { name: 'Remember my predictions on this device' }).isChecked(), false);
+      assert.equal(await page.evaluate(() => localStorage.getItem('quantum-lab-predictions')), null);
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.context().close();
+    }
+  });
+
   test('"Check my result" says "Not yet" before the steps are done', async () => {
     const lesson = LESSONS.find(l => l.id === 'superposition');
     const { page } = await openPage(`#/lessons/${lesson.id}`);

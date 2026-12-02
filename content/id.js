@@ -691,7 +691,8 @@ export default {
               'Setiap ukuran lab menyimpan keadaan dan sirkuitnya di peramban ini dan memulihkannya ketika Anda kembali.',
               'Pelajaran memakai lab-nya sendiri dan tidak mengubah keadaan tersimpan Anda.',
               'Di setiap pelajaran, **prediksi pertama** Anda adalah yang dihitung dalam penghitungan Anda. Ketika Anda kembali ke sebuah pelajaran, prediksi itu ditampilkan, dan **{practise}** memungkinkan Anda menjawab lagi tanpa mengubahnya.',
-              'Prediksi pelajaran Anda, tema Anda, apakah Anda sudah melihat sambutan, apakah tampilan lanjutan menyala, dan apakah fase global disembunyikan juga hanya disimpan di peramban ini.',
+              'Prediksi pelajaran Anda hanya disimpan sampai tab ditutup. Untuk menyimpannya, aktifkan **{rememberProgress}** di halaman Pelajaran: prediksi lalu tetap ada di peramban pada perangkat ini sampai Anda memilih **{forgetProgress}**. Pada perangkat bersama atau milik sekolah, orang berikutnya akan melihatnya.',
+              'Tema Anda, apakah Anda sudah melihat sambutan, apakah tampilan lanjutan menyala, dan apakah fase global disembunyikan juga hanya disimpan di peramban ini.',
               'Tidak ada yang dikirim ke server: tidak ada akun dan tidak ada pelacakan.'
             ]
           }

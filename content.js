@@ -32,6 +32,8 @@ export const BUTTONS = Object.freeze({
   showMe: () => t('lesson.showMe'),
   check: () => t('lesson.check'),
   practise: () => t('lesson.practise'),
+  rememberProgress: () => t('lessons.remember'),
+  forgetProgress: () => t('lessons.forget'),
   // Views and their controls
   hideGlobalPhase: () => t('table.hideGlobalPhase'),
   run100: () => t('shots.run', { count: 100, shots: '100' }),

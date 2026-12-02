@@ -33,6 +33,10 @@
 | Qubit Amber | `#ffc24b` | The state point. Use sparingly: it marks the qubit |
 | Lab Black | `#111111` | The app background |
 
+## Family
+
+Glass Qubit is a sister app to Physica (see [docs/FAMILY.md](../docs/FAMILY.md)). Each keeps its own name, logo and palette, and they share one trait on purpose: **a single amber point marks the thing to watch**. Here it is the qubit's state; in Physica's symbol it is an event on a worldline (`#FFC857`, close to Qubit Amber). Keep amber rare so it keeps that meaning.
+
 ## Rules
 
 - Keep clear space around the logo of at least half the sphere's width.

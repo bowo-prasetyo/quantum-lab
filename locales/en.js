@@ -26,6 +26,7 @@ export default {
   // Help page footer
   'help.version': 'Glass Qubit version {version}',
   'help.changelog': 'What’s new in each version',
+  'help.sister': 'From the same lab: {physica}, interactive experiments on space, time and motion, from clocks to relativity and the expanding universe.',
 
   // Shared pieces
   'list.separator': ', ',
@@ -387,7 +388,10 @@ export default {
   'lessons.intro': { one: 'One path from a single qubit to three-qubit entanglement, in {count} short lesson. In each one you set up the lab, **predict** what will happen, then try it and see.', other: 'One path from a single qubit to three-qubit entanglement, in {count} short lessons. In each one you set up the lab, **predict** what will happen, then try it and see.' },
   'lessons.tally': { one: 'Your predictions: {correct} of {count} right first time.', other: 'Your predictions: {correct} of {count} right first time.' },
   'lessons.startOver': 'Start over',
-  'lessons.stored': 'Your predictions are stored only in this browser.',
+  'lessons.remember': 'Remember my predictions on this device',
+  'lessons.sessionPrivacy': 'Your predictions are kept only until you close this tab. Turn on the option above to remember them on this device.',
+  'lessons.localPrivacy': 'Saved only in this browser on this device; nothing is sent anywhere. On a shared or school device, the next person will see your predictions: choose “Forget progress on this device” when you finish.',
+  'lessons.forget': 'Forget progress on this device',
   'lessons.part': 'Part {part}: {title}',
   'lessons.predictedRight': 'predicted ✓',
   'lessons.predictedWrong': 'predicted ✗',

@@ -25,6 +25,7 @@ export default {
   // Help page footer
   'help.version': 'Glass Qubit versi {version}',
   'help.changelog': 'Yang baru di setiap versi',
+  'help.sister': 'Dari lab yang sama: {physica}, eksperimen interaktif tentang ruang, waktu, dan gerak, dari jam hingga relativitas dan alam semesta yang mengembang.',
 
   // Shared pieces
   'list.separator': ', ',
@@ -378,7 +379,10 @@ export default {
   'lessons.intro': { other: 'Satu jalur dari satu qubit hingga keterbelitan tiga qubit, dalam {count} pelajaran singkat. Di setiap pelajaran Anda menyiapkan lab, **memprediksi** apa yang akan terjadi, lalu mencobanya dan melihat hasilnya.' },
   'lessons.tally': { other: 'Prediksi Anda: {correct} dari {count} benar pada percobaan pertama.' },
   'lessons.startOver': 'Mulai dari awal',
-  'lessons.stored': 'Prediksi Anda hanya disimpan di peramban ini.',
+  'lessons.remember': 'Ingat prediksi saya di perangkat ini',
+  'lessons.sessionPrivacy': 'Prediksi Anda hanya disimpan sampai tab ini ditutup. Aktifkan pilihan di atas untuk mengingatnya di perangkat ini.',
+  'lessons.localPrivacy': 'Disimpan hanya di peramban pada perangkat ini; tidak ada yang dikirim ke mana pun. Pada perangkat bersama atau milik sekolah, orang berikutnya akan melihat prediksi Anda: pilih “Lupakan kemajuan di perangkat ini” setelah selesai.',
+  'lessons.forget': 'Lupakan kemajuan di perangkat ini',
   'lessons.part': 'Bagian {part}: {title}',
   'lessons.predictedRight': 'diprediksi ✓',
   'lessons.predictedWrong': 'diprediksi ✗',
