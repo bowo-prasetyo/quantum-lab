@@ -6,11 +6,14 @@ import { AppNav } from '../components/app-nav.js';
 import { helpText } from '../content.js';
 import { VERSION, CHANGELOG_URL } from '../version.js';
 
+// Glass Qubit's sister app (docs/FAMILY.md). A plain link: no tracking parameters.
+const SISTER_URL = 'https://bowo-prasetyo.github.io/physics-lab/';
+
 export const Help = {
   components: { AppNav },
 
   data() {
-    return { version: VERSION, changelogUrl: CHANGELOG_URL };
+    return { version: VERSION, changelogUrl: CHANGELOG_URL, sisterUrl: SISTER_URL };
   },
 
   computed: {
@@ -41,6 +44,12 @@ export const Help = {
           </ol>
         </template>
       </div>
+
+      <p class="caption sister-app">
+        <i18n-t k="help.sister">
+          <template #physica><a :href="sisterUrl" lang="en">Physica</a></template>
+        </i18n-t>
+      </p>
 
       <p class="caption app-version">
         {{ $t('help.version', { version }) }} ·

@@ -16,10 +16,12 @@ When choosing what to build or change, prefer the option that:
 4. **Is verifiable:** physics is covered by automated tests, and docs and in-app text describe what the code actually does.
 5. **Stays client-only and dependency-light:** static files on GitHub Pages, no build step, no back end.
 
+Glass Qubit is a sister app to [Physica](https://bowo-prasetyo.github.io/physics-lab/), which teaches space, time and motion. The two share their principles, including privacy, but not their code: see [the family document](FAMILY.md). What comes next is in [the roadmap](ROADMAP.md).
+
 ## Out of scope (for now)
 
 - More than 3 qubits
 - Quantum error-correcting codes. Noise, decoherence and readout errors are in scope and taught in Part 3 of the lessons, because a learner needs them to understand why real quantum computers are hard to build; the codes that protect against them need more qubits than the lab has.
-- Accounts, cloud saving or analytics
+- Accounts, cloud saving or analytics (progress is session-only unless the learner opts in to remembering it on their device)
 - Code-based circuit languages (such as OpenQASM)
 - GPU acceleration (WebGPU)

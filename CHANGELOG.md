@@ -8,6 +8,20 @@ Glass Qubit follows [semantic versioning](https://semver.org/). For a learning a
 - **Minor** (1.1.0): something new, such as a lesson, a view or a language.
 - **Patch** (1.0.1): fixes and corrections.
 
+## Unreleased
+
+### Privacy
+
+- **The prediction tally is kept for this session only, unless you choose otherwise.** Until now it was always kept in the browser. On the Lessons page, **Remember my predictions on this device** keeps it; while that is on, **Forget progress on this device** deletes it, and a note says that on a shared or school device the next person will see it. A tally saved before this change is kept, and shows the Forget control and the note. This is the same rule as Physica's.
+
+### Sister app
+
+- **Physica.** The Help page links to Physica, the sister app about space, time and motion. The two apps share their principles: see [docs/FAMILY.md](docs/FAMILY.md).
+
+### Product direction
+
+- **A roadmap** ([docs/ROADMAP.md](docs/ROADMAP.md)) replaces the finished merge plan as the guide to what comes next: first a session with beginners and a review of the translations, then new lessons.
+
 ## 1.0.0 (2026-11-08)
 
 The first release. Glass Qubit is a free browser lab for learning how a quantum computer works: apply gates to 1, 2 or 3 qubits and see every effect at once. It needs no install and no account, and nothing leaves your browser.

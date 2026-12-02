@@ -420,10 +420,10 @@ quantum-lab/
 │   ├── lessons.js         # Lesson list
 │   ├── lesson.js          # One lesson: predict, try it, check, explanation
 │   ├── concepts.js        # Quantum Concepts reference
-│   └── help.js            # How to use the controls
+│   └── help.js            # How to use the controls, and a link to the sister app
 ├── lessons.js             # The 25 lessons, as data (their words are in content/)
 ├── lesson-checks.js       # Checks a state against a lesson's expected result
-├── progress.js            # Prediction tally (browser only)
+├── progress.js            # Prediction tally: this session only, unless the learner opts in to remembering it
 ├── prefs.js               # Small per-browser preferences (welcome seen, advanced views)
 ├── theme.js               # Light, dark or system theme
 ├── describe.js            # Text descriptions of a state, read out to screen readers
@@ -541,7 +541,7 @@ The lab uses its own database (`quantum-lab`), separate from the three original 
 One path of 25 lessons takes a learner from a single qubit to three-qubit entanglement, noise, and on to real quantum algorithms. Each lesson:
 
 - opens a lab with the right number of qubits, showing only the panels it needs
-- asks the learner to **predict** the outcome first, and keeps a tally of predictions in the browser only
+- asks the learner to **predict** the outcome first, and keeps a tally of predictions for this session only, unless the learner chooses to remember it on this device (see [Privacy](#privacy))
 - lists the steps, with **Set up again**, **Show me** (runs the steps) and **Check my result** buttons
 - explains what happened
 
@@ -558,12 +558,12 @@ Lessons are plain data in `lessons.js`. Each one lists its steps as operations a
 
 ## Product Direction
 
-The plan was to merge the 1-, 2- and 3-qubit simulators into one guided lab, Glass Qubit. See:
+- [Product vision](docs/VISION.md): what Glass Qubit is for, and what it is not
+- [Roadmap](docs/ROADMAP.md): what comes next, and the rules for deciding
+- [Sister apps](docs/FAMILY.md): the principles Glass Qubit shares with [Physica](https://bowo-prasetyo.github.io/physics-lab/), its sister app about space, time and motion
+- [Merge plan](docs/MERGE_PLAN.md): how three simulators became one lab (done)
 
-- [Product vision](docs/VISION.md)
-- [Merge plan](docs/MERGE_PLAN.md)
-
-Both have been agreed.
+The vision and merge plan have been agreed; the roadmap and the family document are proposed.
 
 ---
 
@@ -575,12 +575,18 @@ The app is ready for other languages. Everything a learner reads or hears is tra
 
 ## Future Improvements
 
-Possible next steps, within the [product vision](docs/VISION.md) (up to 3 qubits, client-only):
+See the [roadmap](docs/ROADMAP.md). First comes measuring: a facilitated session with beginners (the vision's measure of success) and a review of the Indonesian and Japanese translations; then a Quantum Fourier Transform lesson and Grover's search on eight items.
 
-- Test with learners whether the lab teaches what it promises (the vision's measure of success)
-- Review of the Indonesian and Japanese translations by physics-literate speakers
-- A Quantum Fourier Transform lesson
-- Grover's search on eight items (3 qubits)
+---
+
+## Privacy
+
+Glass Qubit keeps the same privacy rule as its sister app, Physica (see [docs/FAMILY.md](docs/FAMILY.md)):
+
+- No accounts, tracking or analytics. Nothing about a learner is ever sent anywhere.
+- The **prediction tally** is kept for this browser tab only (sessionStorage) by default. On the Lessons page the learner can choose **Remember my predictions on this device**; while that is on, the page shows **Forget progress on this device** and a note that on a shared or school device the next person will see the tally.
+- A tally saved before this choice existed is kept and counts as remembered, so the Forget control and the note show for it.
+- Settings (theme, language, the welcome, advanced views, hidden global phase) and the lab's own state and circuit are kept in the browser, as before.
 
 ---
 
