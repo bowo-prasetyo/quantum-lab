@@ -1,6 +1,6 @@
 # Sister apps: Physica, Quantum Mechanics and Glass Qubit
 
-> Status: **proposed** (December 2026). This is the three-app version of the family document. The same text is kept in all three repositories: [`physics-lab/docs/product/FAMILY.md`](https://github.com/bowo-prasetyo/physics-lab/blob/main/docs/product/FAMILY.md), [`quantum-mechanics/docs/product/FAMILY.md`](https://github.com/bowo-prasetyo/quantum-mechanics/blob/main/docs/product/FAMILY.md) and [`quantum-lab/docs/FAMILY.md`](https://github.com/bowo-prasetyo/quantum-lab/blob/main/docs/FAMILY.md). It becomes agreed when the product owner has merged it in all three, in pull requests that link to each other; until then, the two-app version it replaces stays in force. Change all three together.
+> Status: **agreed** (December 2026), merged by the product owner in all three repositories: [physics-lab#122](https://github.com/bowo-prasetyo/physics-lab/pull/122), [quantum-mechanics#1](https://github.com/bowo-prasetyo/quantum-mechanics/pull/1) and [quantum-lab#33](https://github.com/bowo-prasetyo/quantum-lab/pull/33). It replaces the two-app version. The same text is kept in all three repositories: [`physics-lab/docs/product/FAMILY.md`](https://github.com/bowo-prasetyo/physics-lab/blob/main/docs/product/FAMILY.md), [`quantum-mechanics/docs/product/FAMILY.md`](https://github.com/bowo-prasetyo/quantum-mechanics/blob/main/docs/product/FAMILY.md) and [`quantum-lab/docs/FAMILY.md`](https://github.com/bowo-prasetyo/quantum-lab/blob/main/docs/FAMILY.md). Change all three together, in pull requests that link to each other.
 
 ## Three apps, one family
 
@@ -70,10 +70,10 @@ Physica and Quantum Mechanics meet at classical prerequisites (momentum, energy,
 
 Each app keeps its own name, logo and palette. One trait is shared on purpose: **a single amber point marks the thing to watch**. In Physica's symbol it is the event on a worldline (Event amber `#FFC857`); in Glass Qubit's it is the qubit's state on the Bloch sphere (Qubit amber `#FFC24B`). In Quantum Mechanics it is proposed to be a single detection event on a screen, on a deep indigo foundation with a restrained violet secondary palette; its exact amber and palette are set with its logo. All three keep amber rare, so it keeps that meaning.
 
-## Agreeing this version
+## How this version was agreed
 
-The product owner merges the same text in all three repositories, in linked pull requests:
+The product owner merged the same text in all three repositories, in linked pull requests:
 
-- **Quantum Mechanics:** this text as `docs/product/FAMILY.md` (merged with its first documents).
-- **Physica:** this text as `docs/product/FAMILY.md`, with its product vision and roadmap no longer listing quantum physics as a possible later thread of Physica's own.
-- **Glass Qubit:** this text as `docs/FAMILY.md`.
+- **Quantum Mechanics:** as `docs/product/FAMILY.md`, with its first documents ([quantum-mechanics#1](https://github.com/bowo-prasetyo/quantum-mechanics/pull/1)).
+- **Physica:** as `docs/product/FAMILY.md`, with its product vision and roadmap no longer listing quantum physics as a possible later thread of Physica's own ([physics-lab#122](https://github.com/bowo-prasetyo/physics-lab/pull/122)).
+- **Glass Qubit:** as `docs/FAMILY.md` ([quantum-lab#33](https://github.com/bowo-prasetyo/quantum-lab/pull/33)).

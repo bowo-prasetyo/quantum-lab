@@ -563,7 +563,7 @@ Lessons are plain data in `lessons.js`. Each one lists its steps as operations a
 - [Sister apps](docs/FAMILY.md): the principles Glass Qubit shares with [Physica](https://bowo-prasetyo.github.io/physics-lab/), its sister app about space, time and motion
 - [Merge plan](docs/MERGE_PLAN.md): how three simulators became one lab (done)
 
-The vision and merge plan have been agreed; the roadmap and the family document are proposed.
+The vision, the merge plan and the family document have been agreed; the roadmap is proposed.
 
 ---
 
