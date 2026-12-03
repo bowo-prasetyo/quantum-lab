@@ -16,6 +16,7 @@ Glass Qubit follows [semantic versioning](https://semver.org/). For a learning a
 
 ### Sister app
 
+- **A third sister app: Quantum Mechanics** (proposed; needs the product owner's sign-off in all three repositories). [docs/FAMILY.md](docs/FAMILY.md) becomes a three-app document: Quantum Mechanics (working name) teaches the foundations of quantum physics, Physica space, time and motion, and Glass Qubit quantum computing. It records where Glass Qubit and Quantum Mechanics meet and what question each asks. Documents only: the Help page gains no link until Quantum Mechanics is released.
 - **Physica.** The Help page links to Physica, the sister app about space, time and motion. The two apps share their principles: see [docs/FAMILY.md](docs/FAMILY.md).
 
 ### Product direction
