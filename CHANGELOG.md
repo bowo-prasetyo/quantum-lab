@@ -16,6 +16,7 @@ Glass Qubit follows [semantic versioning](https://semver.org/). For a learning a
 
 ### Sister app
 
+- **Quantica's brand is recorded.** The *Brand family* paragraph of [docs/FAMILY.md](docs/FAMILY.md) names Quantica's symbol (a Q drawn as a detector screen), Detection amber `#FFC44D` and palette, which were "proposed" until now, and that inside Quantica's experiments amber marks only the newest detection. [brand/README.md](brand/README.md) names both sisters. Documents only.
 - **The third sister app is named Quantica**, replacing its working name *Quantum Mechanics*. [docs/FAMILY.md](docs/FAMILY.md) uses the new name. Documents only.
 - **A third sister app: Quantum Mechanics** (agreed: the product owner merged the family document in all three repositories). [docs/FAMILY.md](docs/FAMILY.md) becomes a three-app document: Quantum Mechanics (working name) teaches the foundations of quantum physics, Physica space, time and motion, and Glass Qubit quantum computing. It records where Glass Qubit and Quantum Mechanics meet and what question each asks. Documents only: the Help page gains no link until Quantum Mechanics is released.
 - **Physica.** The Help page links to Physica, the sister app about space, time and motion. The two apps share their principles: see [docs/FAMILY.md](docs/FAMILY.md).
