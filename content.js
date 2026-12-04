@@ -80,10 +80,11 @@ function fillAll(value, labels) {
   return value;
 }
 
-const FIELDS = ['title', 'goal', 'why', 'steps', 'question', 'options', 'result'];
+const FIELDS = ['title', 'goal', 'why', 'steps', 'question', 'options', 'result', 'bridge'];
 
 /**
- * A lesson's words: { title, goal, why, steps, question, options, result }.
+ * A lesson's words: { title, goal, why, steps, question, options, result },
+ * and bridge: { text, link } for a lesson with a content bridge (else undefined).
  * Each field comes from the current language if it has it, else English.
  */
 export function lessonText(id) {

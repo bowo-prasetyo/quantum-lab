@@ -5,14 +5,7 @@
 import { AppNav } from '../components/app-nav.js';
 import { helpText } from '../content.js';
 import { VERSION, CHANGELOG_URL } from '../version.js';
-
-// Glass Qubit's sister apps (docs/FAMILY.md). Plain links: no tracking
-// parameters, and no language parameter, since neither app reads one (each
-// uses the learner's saved or browser language).
-export const SISTER_URLS = {
-  physica: 'https://bowo-prasetyo.github.io/physics-lab/',
-  quantica: 'https://bowo-prasetyo.github.io/quantum-mechanics/'
-};
+import { SISTER_URLS } from '../family.js';
 
 export const Help = {
   components: { AppNav },

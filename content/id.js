@@ -145,7 +145,11 @@ export default {
         'Di kutub selatan',
         'Tetap di +x'
       ],
-      result: 'Gerbang fase memutar vektor mengelilingi sumbu z, jadi ketinggiannya (z = 0, pembagian 50/50) tetap sama dan ia bergerak 45° mengelilingi ekuator: x = y = 0,71. Utara adalah |0⟩, selatan adalah |1⟩, ekuator adalah 50/50, dan sudut kelilingnya adalah fase.'
+      result: 'Gerbang fase memutar vektor mengelilingi sumbu z, jadi ketinggiannya (z = 0, pembagian 50/50) tetap sama dan ia bergerak 45° mengelilingi ekuator: x = y = 0,71. Utara adalah |0⟩, selatan adalah |1⟩, ekuator adalah 50/50, dan sudut kelilingnya adalah fase.',
+      bridge: {
+        text: 'Di luar rangkaian: qubit dapat berupa spin sebuah atom, dan sumbu-sumbu bola Bloch lalu menjadi arah dalam ruang. Peluang atas sepanjang sumbu bersudut θ terhadap spin adalah cos²(θ/2), sama seperti peluang qubit memberi 0 adalah cos²(θ/2) ketika vektor Bloch-nya berjarak θ dari kutub utara. Quantica, aplikasi saudara tentang dasar-dasar fisika kuantum, mengukur spin dengan magnet sepanjang sumbu yang Anda pilih:',
+        link: 'Quantica: eksperimen Stern–Gerlach'
+      }
     },
     'two-qubits': {
       title: 'Dua qubit yang saling bebas',
@@ -244,7 +248,11 @@ export default {
         '1,00: bit-bitnya selalu sama',
         'Tidak ada: tidak ada keterbelitan'
       ],
-      result: 'Kedua qubit selalu bernilai 0, jadi bit hasil pengukurannya selalu sama: graf menunjukkan 1,00. Namun tidak ada yang terbelit, dan kedua vektor Bloch panjangnya penuh. Pasangan Bell juga menunjukkan 1,00, tetapi vektor Bloch-nya menyusut ke pusat. Hal sebaliknya juga berlaku: pasangan Bell dengan H tambahan pada qubit 1 tetap terbelit penuh, tetapi graf menunjukkan 0,00. Gunakan bola Bloch atau tampilan {entanglementView}, bukan graf korelasi, untuk mengenali keterbelitan: tampilan {entanglementView} menyatakan “Tidak ada keterbelitan” untuk |00⟩ dan “terbelit maksimal” untuk kedua pasangan Bell. Tampilan {pauliView} menunjukkan mengapa graf korelasi tidak cukup: graf itu hanya membaca sel ZZ, sedangkan pasangan Bell berkorelasi di setiap basis (XX = +1, YY = −1, ZZ = +1).'
+      result: 'Kedua qubit selalu bernilai 0, jadi bit hasil pengukurannya selalu sama: graf menunjukkan 1,00. Namun tidak ada yang terbelit, dan kedua vektor Bloch panjangnya penuh. Pasangan Bell juga menunjukkan 1,00, tetapi vektor Bloch-nya menyusut ke pusat. Hal sebaliknya juga berlaku: pasangan Bell dengan H tambahan pada qubit 1 tetap terbelit penuh, tetapi graf menunjukkan 0,00. Gunakan bola Bloch atau tampilan {entanglementView}, bukan graf korelasi, untuk mengenali keterbelitan: tampilan {entanglementView} menyatakan “Tidak ada keterbelitan” untuk |00⟩ dan “terbelit maksimal” untuk kedua pasangan Bell. Tampilan {pauliView} menunjukkan mengapa graf korelasi tidak cukup: graf itu hanya membaca sel ZZ, sedangkan pasangan Bell berkorelasi di setiap basis (XX = +1, YY = −1, ZZ = +1).',
+      bridge: {
+        text: 'Di luar rangkaian: mungkinkah hasil yang cocok dari pasangan terbelit berasal dari jawaban yang dibawa setiap qubit sejak awal? Uji Bell menjawabnya: jawaban yang ditetapkan sebelumnya menjaga besar skor yang disebut S paling tinggi 2, sedangkan pasangan terbelit mencapai sekitar 2,8. Quantica, aplikasi saudara tentang dasar-dasar fisika kuantum, menjalankannya dengan penganalisis pada sudut yang Anda pilih:',
+        link: 'Quantica: uji Bell'
+      }
     },
     ghz: {
       title: 'Keadaan GHZ',

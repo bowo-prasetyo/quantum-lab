@@ -1,6 +1,8 @@
-// The Help page links to both sister apps (docs/FAMILY.md), plainly: no
-// tracking or language parameters, and the sentence names both in every
-// language (i18n.test.js checks the translations keep both placeholders).
+// Links between Glass Qubit and its sister apps (docs/FAMILY.md): the Help
+// page's plain links, and the content bridges between lessons and the
+// sisters' pages. The addresses are plain: no tracking or language
+// parameters. i18n.test.js checks the translations of the Help sentence keep
+// both placeholders.
 // Run with: npm test
 
 import { test } from 'node:test';
@@ -8,15 +10,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import en from '../locales/en.js';
+import { LOCALES } from '../locales/index.js';
+import { LESSONS } from '../lessons.js';
+import { SISTER_URLS, sisterPageUrl, LINKED_FROM_SISTERS } from '../family.js';
 
 const help = readFileSync(new URL('../pages/help.js', import.meta.url), 'utf8');
 
 test('the Help page links to Physica and Quantica with plain addresses', () => {
-  const urls = [...help.matchAll(/'(https:\/\/bowo-prasetyo\.github\.io\/[^']*)'/g)].map(m => m[1]);
-  assert.deepEqual(urls, [
-    'https://bowo-prasetyo.github.io/physics-lab/',
-    'https://bowo-prasetyo.github.io/quantum-mechanics/'
-  ]);
+  assert.deepEqual(SISTER_URLS, {
+    physica: 'https://bowo-prasetyo.github.io/physics-lab/',
+    quantica: 'https://bowo-prasetyo.github.io/quantum-mechanics/'
+  });
   for (const name of ['physica', 'quantica']) {
     assert.match(help, new RegExp(`<template #${name}><a :href="sisterUrls\\.${name}" lang="en">`));
   }
@@ -24,4 +28,38 @@ test('the Help page links to Physica and Quantica with plain addresses', () => {
 
 test('the sister-app sentence names both apps', () => {
   assert.deepEqual([...en['help.sister'].matchAll(/\{(\w+)\}/g)].map(m => m[1]), ['physica', 'quantica']);
+});
+
+test('two lessons bridge to Quantica: the Bloch sphere to Stern–Gerlach, correlation to the Bell test', () => {
+  const bridges = LESSONS.filter(l => l.bridge).map(l => [l.id, sisterPageUrl(l.bridge.app, l.bridge.path)]);
+  assert.deepEqual(bridges, [
+    ['bloch-sphere', 'https://bowo-prasetyo.github.io/quantum-mechanics/#/spin/stern-gerlach'],
+    ['correlation-vs-entanglement', 'https://bowo-prasetyo.github.io/quantum-mechanics/#/entanglement/bell-test']
+  ]);
+});
+
+test('a bridge has its words, and only a lesson with a bridge has them, in every language', () => {
+  // The real languages; the pseudo-locale (en-XA) is generated from English
+  for (const code of ['en', 'id', 'ja']) {
+    const lessons = LOCALES[code].content?.lessons ?? {};
+    for (const lesson of LESSONS) {
+      const words = lessons[lesson.id]?.bridge;
+      if (!lesson.bridge) {
+        assert.equal(words, undefined, `${code}: ${lesson.id} has bridge words but no bridge`);
+        continue;
+      }
+      if (code !== 'en' && words === undefined) continue; // falls back to English
+      assert.equal(typeof words?.text, 'string', `${code}: ${lesson.id}.bridge.text`);
+      // The link follows the sentence, which leads into it
+      assert.match(words.text, /[:：]$/, `${code}: ${lesson.id}.bridge.text ends with a colon`);
+      assert.match(words.link, /^Quantica[:：]/, `${code}: ${lesson.id}.bridge.link names the app`);
+    }
+  }
+});
+
+test('every lesson a sister app links to still exists', () => {
+  const ids = new Set(LESSONS.map(l => l.id));
+  for (const [app, lessons] of Object.entries(LINKED_FROM_SISTERS)) {
+    for (const id of lessons) assert.ok(ids.has(id), `${app} links to #/lessons/${id}`);
+  }
 });

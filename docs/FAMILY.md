@@ -65,7 +65,13 @@ Physica and Quantica meet at classical prerequisites (momentum, energy, waves) a
 ## How they connect
 
 - **Plain links.** Each app links to the others from one quiet place: Physica from its footer, Glass Qubit from its Help page, Quantica from its footer. The links carry no tracking parameters.
-- **Content bridges.** Where an idea genuinely continues in another app, a page may point to it once, in its *Meaning* or explanation, saying what carries over. The first is Physica's *Comparing clocks*: an atomic clock's atoms are two-level systems read by interference, as a qubit is in Glass Qubit's lesson *Phase you can see: interference*. Planned bridges from Quantica: its Stern–Gerlach experiment to Glass Qubit's Bloch-sphere lesson, and its Bell test to Glass Qubit's Bell-pair and correlation lessons.
+- **Content bridges.** Where an idea genuinely continues in another app, a page may point to it once, in its *Meaning* or explanation, saying what carries over. The link opens that page directly, in the learner's language where the other app reads one. The bridges so far:
+  - Physica's *Comparing clocks* → Glass Qubit's *Phase you can see: interference*: an atomic clock's atoms are two-level systems read by interference, as a qubit is.
+  - Quantica's *Stern–Gerlach experiment* ⇄ Glass Qubit's *Reading the Bloch sphere*: a spin ½ is a two-level system, and its probability of up along an axis at angle θ is cos²(θ/2), as a qubit's probability of 0 is when its Bloch vector is θ from the north pole.
+  - Quantica's *Bell test* → Glass Qubit's *Bell pair* and *Correlation is not entanglement*: the singlet is one of the Bell states, which Glass Qubit builds in a circuit; matching results alone do not prove entanglement.
+  - Glass Qubit's *Correlation is not entanglement* → Quantica's *Bell test*: whether answers each qubit carried from the start could explain the matching results.
+
+  A bridge breaks if the page it points to moves, so each app's tests check the addresses it links to, and Glass Qubit's tests check that every lesson its sisters link to still exists.
 - **A link is not coverage.** No app counts another's content towards its own outcomes or coverage, and none teaches another's subject.
 
 ## Brand family

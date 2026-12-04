@@ -24,6 +24,11 @@
 //                             with that noise on every qubit after each step
 //   readout                   optional: { oneAsZero, zeroAsOne }: Set up switches on readout
 //                             errors in the Shots view at those rates
+//   bridge                    optional: { app, path }: a content bridge (docs/FAMILY.md):
+//                             after the result, one link to the sister app's page where
+//                             the idea continues (app: a key of SISTER_URLS in family.js;
+//                             path: that page's hash address). Its words are the lesson's
+//                             bridge: { text, link } in content/en.js
 //
 // Operations: ['reset'], ['gate', name, qubit], ['cnot', control, target],
 //             ['cz', control, target], ['measure'] (all qubits),
@@ -144,7 +149,8 @@ export const LESSONS = [
     setup: [['reset']],
     ops: [['gate', 'H', 0], ['gate', 'T', 0]],
     predict: { answer: 0 },
-    checks: [{ type: 'bloch', qubit: 0, x: r, y: r, z: 0 }]
+    checks: [{ type: 'bloch', qubit: 0, x: r, y: r, z: 0 }],
+    bridge: { app: 'quantica', path: '/spin/stern-gerlach' }
   },
 
   // ---------------- Part 2: two qubits ----------------
@@ -217,7 +223,8 @@ export const LESSONS = [
       { type: 'zz', q1: 0, q2: 1, value: 1 },
       { type: 'blochLength', qubit: 0, value: 1 },
       { type: 'blochLength', qubit: 1, value: 1 }
-    ]
+    ],
+    bridge: { app: 'quantica', path: '/entanglement/bell-test' }
   },
 
   // ---------------- Part 3: three qubits ----------------
