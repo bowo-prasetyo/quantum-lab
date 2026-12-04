@@ -35,7 +35,7 @@
 
 ## Family
 
-Glass Qubit is a sister app to Physica (see [docs/FAMILY.md](../docs/FAMILY.md)). Each keeps its own name, logo and palette, and they share one trait on purpose: **a single amber point marks the thing to watch**. Here it is the qubit's state; in Physica's symbol it is an event on a worldline (`#FFC857`, close to Qubit Amber). Keep amber rare so it keeps that meaning.
+Glass Qubit is a sister app to Physica and Quantica (see [docs/FAMILY.md](../docs/FAMILY.md)). Each keeps its own name, logo and palette, and they share one trait on purpose: **a single amber point marks the thing to watch**. Here it is the qubit's state; in Physica's symbol it is an event on a worldline (`#FFC857`), and in Quantica's a single detection on a detector screen (`#FFC44D`), both close to Qubit Amber. Keep amber rare so it keeps that meaning.
 
 ## Rules
 

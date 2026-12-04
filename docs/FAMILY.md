@@ -70,7 +70,7 @@ Physica and Quantica meet at classical prerequisites (momentum, energy, waves) a
 
 ## Brand family
 
-Each app keeps its own name, logo and palette. One trait is shared on purpose: **a single amber point marks the thing to watch**. In Physica's symbol it is the event on a worldline (Event amber `#FFC857`); in Glass Qubit's it is the qubit's state on the Bloch sphere (Qubit amber `#FFC24B`). In Quantica it is proposed to be a single detection event on a screen, on a deep indigo foundation with a restrained violet secondary palette; its exact amber and palette are set with its logo. All three keep amber rare, so it keeps that meaning.
+Each app keeps its own name, logo and palette. One trait is shared on purpose: **a single amber point marks the thing to watch**. In Physica's symbol it is the event on a worldline (Event amber `#FFC857`); in Glass Qubit's it is the qubit's state on the Bloch sphere (Qubit amber `#FFC24B`); in Quantica's, a Q drawn as a detector screen, it is a single detection among the many that build interference fringes (Detection amber `#FFC44D`), on a Deep Indigo foundation (`#24204F`) with a restrained violet secondary palette. Inside Quantica's experiments the same amber marks only the newest detection on a screen. All three keep amber rare, so it keeps that meaning.
 
 ## How this version was agreed
 
