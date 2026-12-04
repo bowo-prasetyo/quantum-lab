@@ -1,6 +1,7 @@
 // Browser test: the Help page links to both sister apps, Physica and
 // Quantica (docs/FAMILY.md), with plain addresses, in English and in each
-// translation.
+// translation; and two lessons bridge to the Quantica experiment where
+// their idea continues, once the learner has predicted.
 
 import { before, after, describe } from 'node:test';
 import assert from 'node:assert/strict';
@@ -47,4 +48,41 @@ describe('sister apps on the Help page', () => {
       }
     });
   }
+});
+
+describe('content bridges to Quantica', () => {
+  const BRIDGES = [
+    ['en', 'bloch-sphere', 'Quantica: the Stern–Gerlach experiment', 'https://bowo-prasetyo.github.io/quantum-mechanics/#/spin/stern-gerlach'],
+    ['ja', 'correlation-vs-entanglement', 'Quantica：ベルテスト', 'https://bowo-prasetyo.github.io/quantum-mechanics/#/entanglement/bell-test']
+  ];
+  for (const [lang, id, text, href] of BRIDGES) {
+    test(`${id} links to Quantica after the prediction (${lang})`, async () => {
+      const page = await (await newContext(env.browser)).newPage();
+      try {
+        await page.goto(env.base + `?lang=${lang}#/lessons/${id}`);
+        await page.locator('.predict .option').first().waitFor();
+        // The explanation, and the bridge with it, come after the prediction
+        assert.equal(await page.locator('.bridge-link a').count(), 0);
+        await page.locator('.predict .option').first().click();
+        const link = page.locator('.bridge-link a');
+        await link.waitFor();
+        assert.deepEqual([await link.textContent(), await link.getAttribute('href')], [text, href]);
+        assert.match(await page.locator('p.bridge').innerText(), /[:：]$/);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  test('a lesson without a bridge shows none', async () => {
+    const page = await (await newContext(env.browser)).newPage();
+    try {
+      await page.goto(env.base + '#/lessons/bell-pair');
+      await page.locator('.predict .option').first().click();
+      await page.locator('.predict .verdict').waitFor();
+      assert.equal(await page.locator('.bridge, .bridge-link').count(), 0);
+    } finally {
+      await page.context().close();
+    }
+  });
 });

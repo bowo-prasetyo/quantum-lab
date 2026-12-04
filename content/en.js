@@ -11,7 +11,9 @@
 //
 //   parts      the title of each part of the lesson path
 //   lessons    by lesson id: title, goal, why, steps, question, options
-//              (in the order of lessons.js: the answer is an index), result
+//              (in the order of lessons.js: the answer is an index), result,
+//              and bridge: { text, link } for a lesson whose lessons.js entry
+//              has a bridge to a sister app (text leads into the link)
 //   concepts   title, intro, sections of [term, text] items
 //   help       title, intro, sections of blocks: { p }, { ul: [...] } or { ol: [...] }
 
@@ -156,7 +158,11 @@ export default {
         'At the south pole',
         'Still at +x'
       ],
-      result: 'Phase gates turn the vector around the z-axis, so its height (z = 0, a 50/50 split) stays the same and it moves 45° around the equator: x = y = 0.71. North is |0⟩, south is |1⟩, the equator is 50/50, and the angle around is the phase.'
+      result: 'Phase gates turn the vector around the z-axis, so its height (z = 0, a 50/50 split) stays the same and it moves 45° around the equator: x = y = 0.71. North is |0⟩, south is |1⟩, the equator is 50/50, and the angle around is the phase.',
+      bridge: {
+        text: 'Beyond the circuit: a qubit can be the spin of an atom, and the Bloch sphere’s axes are then directions in space. The probability of up along an axis at angle θ to the spin is cos²(θ/2), just as a qubit’s probability of 0 is cos²(θ/2) when its Bloch vector is θ from the north pole. Quantica, the sister app on the foundations of quantum physics, measures spins along axes you choose with magnets:',
+        link: 'Quantica: the Stern–Gerlach experiment'
+      }
     },
     'two-qubits': {
       title: 'Two independent qubits',
@@ -255,7 +261,11 @@ export default {
         '1.00: the bits always agree',
         'Nothing: there is no entanglement'
       ],
-      result: 'Both qubits are always 0, so their measured bits always agree: the graph shows 1.00. Yet nothing is entangled, and both Bloch vectors are full length. A Bell pair also shows 1.00, but its Bloch vectors shrink to the centre. It works the other way too: a Bell pair with an extra H on qubit 1 is still fully entangled, yet the graph shows 0.00. Use the Bloch spheres or the {entanglementView} view, not the correlation graph, to spot entanglement: the {entanglementView} view says “No entanglement” for |00⟩ and “maximally entangled” for both Bell pairs. The {pauliView} view shows why the correlation graph is not enough: it reads only the ZZ cell, while a Bell pair is correlated in every basis (XX = +1, YY = −1, ZZ = +1).'
+      result: 'Both qubits are always 0, so their measured bits always agree: the graph shows 1.00. Yet nothing is entangled, and both Bloch vectors are full length. A Bell pair also shows 1.00, but its Bloch vectors shrink to the centre. It works the other way too: a Bell pair with an extra H on qubit 1 is still fully entangled, yet the graph shows 0.00. Use the Bloch spheres or the {entanglementView} view, not the correlation graph, to spot entanglement: the {entanglementView} view says “No entanglement” for |00⟩ and “maximally entangled” for both Bell pairs. The {pauliView} view shows why the correlation graph is not enough: it reads only the ZZ cell, while a Bell pair is correlated in every basis (XX = +1, YY = −1, ZZ = +1).',
+      bridge: {
+        text: 'Beyond the circuit: could the matching results of an entangled pair come from answers each qubit carried from the start? A Bell test answers that: answers fixed in advance keep the size of a score called S at 2 or below, while entangled pairs reach about 2.8. Quantica, the sister app on the foundations of quantum physics, runs one with analysers at angles you choose:',
+        link: 'Quantica: the Bell test'
+      }
     },
     ghz: {
       title: 'GHZ state',

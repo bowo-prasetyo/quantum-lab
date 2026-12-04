@@ -5,6 +5,7 @@ import { AppNav } from '../components/app-nav.js';
 import { Lab } from '../lab.js';
 import { LESSONS, PARTS, lessonById } from '../lessons.js';
 import { lessonText, partTitle } from '../content.js';
+import { sisterPageUrl } from '../family.js';
 import { evaluateChecks } from '../lesson-checks.js';
 import { loadPredictions, recordPrediction, firstChoice } from '../progress.js';
 import { setPref } from '../prefs.js';
@@ -58,6 +59,11 @@ export const Lesson = {
     // The lesson's words in the current language (content.js)
     text() {
       return lessonText(this.lesson.id);
+    },
+    // Where the idea continues in a sister app, if it does (docs/FAMILY.md)
+    bridgeUrl() {
+      const bridge = this.lesson.bridge;
+      return bridge ? sisterPageUrl(bridge.app, bridge.path) : null;
     },
     partTitle() {
       return partTitle(this.lesson.part);
@@ -275,6 +281,10 @@ export const Lesson = {
             <div class="card" v-if="showResult">
               <h2>{{ $t('lesson.whatHappened') }}</h2>
               <i18n-t :text="text.result" tag="p" />
+              <template v-if="bridgeUrl && text.bridge">
+                <p class="bridge">{{ text.bridge.text }}</p>
+                <p class="bridge-link"><a :href="bridgeUrl">{{ text.bridge.link }}</a></p>
+              </template>
             </div>
           </template>
         </lab>
