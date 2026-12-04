@@ -6,14 +6,19 @@ import { AppNav } from '../components/app-nav.js';
 import { helpText } from '../content.js';
 import { VERSION, CHANGELOG_URL } from '../version.js';
 
-// Glass Qubit's sister app (docs/FAMILY.md). A plain link: no tracking parameters.
-const SISTER_URL = 'https://bowo-prasetyo.github.io/physics-lab/';
+// Glass Qubit's sister apps (docs/FAMILY.md). Plain links: no tracking
+// parameters, and no language parameter, since neither app reads one (each
+// uses the learner's saved or browser language).
+export const SISTER_URLS = {
+  physica: 'https://bowo-prasetyo.github.io/physics-lab/',
+  quantica: 'https://bowo-prasetyo.github.io/quantum-mechanics/'
+};
 
 export const Help = {
   components: { AppNav },
 
   data() {
-    return { version: VERSION, changelogUrl: CHANGELOG_URL, sisterUrl: SISTER_URL };
+    return { version: VERSION, changelogUrl: CHANGELOG_URL, sisterUrls: SISTER_URLS };
   },
 
   computed: {
@@ -47,7 +52,8 @@ export const Help = {
 
       <p class="caption sister-app">
         <i18n-t k="help.sister">
-          <template #physica><a :href="sisterUrl" lang="en">Physica</a></template>
+          <template #physica><a :href="sisterUrls.physica" lang="en">Physica</a></template>
+          <template #quantica><a :href="sisterUrls.quantica" lang="en">Quantica</a></template>
         </i18n-t>
       </p>
 

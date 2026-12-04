@@ -420,7 +420,7 @@ quantum-lab/
 │   ├── lessons.js         # Lesson list
 │   ├── lesson.js          # One lesson: predict, try it, check, explanation
 │   ├── concepts.js        # Quantum Concepts reference
-│   └── help.js            # How to use the controls, and a link to the sister app
+│   └── help.js            # How to use the controls, and links to the sister apps
 ├── lessons.js             # The 25 lessons, as data (their words are in content/)
 ├── lesson-checks.js       # Checks a state against a lesson's expected result
 ├── progress.js            # Prediction tally: this session only, unless the learner opts in to remembering it
@@ -560,7 +560,7 @@ Lessons are plain data in `lessons.js`. Each one lists its steps as operations a
 
 - [Product vision](docs/VISION.md): what Glass Qubit is for, and what it is not
 - [Roadmap](docs/ROADMAP.md): what comes next, and the rules for deciding
-- [Sister apps](docs/FAMILY.md): the principles Glass Qubit shares with [Physica](https://bowo-prasetyo.github.io/physics-lab/), its sister app about space, time and motion
+- [Sister apps](docs/FAMILY.md): the principles Glass Qubit shares with its sister apps, [Physica](https://bowo-prasetyo.github.io/physics-lab/) (space, time and motion) and [Quantica](https://bowo-prasetyo.github.io/quantum-mechanics/) (the foundations of quantum physics)
 - [Merge plan](docs/MERGE_PLAN.md): how three simulators became one lab (done)
 
 The vision, the merge plan and the family document have been agreed; the roadmap is proposed.
@@ -581,7 +581,7 @@ See the [roadmap](docs/ROADMAP.md). First comes measuring: a facilitated session
 
 ## Privacy
 
-Glass Qubit keeps the same privacy rule as its sister app, Physica (see [docs/FAMILY.md](docs/FAMILY.md)):
+Glass Qubit keeps the same privacy rule as its sister apps, Physica and Quantica (see [docs/FAMILY.md](docs/FAMILY.md)):
 
 - No accounts, tracking or analytics. Nothing about a learner is ever sent anywhere.
 - The **prediction tally** is kept for this browser tab only (sessionStorage) by default. On the Lessons page the learner can choose **Remember my predictions on this device**; while that is on, the page shows **Forget progress on this device** and a note that on a shared or school device the next person will see the tally.

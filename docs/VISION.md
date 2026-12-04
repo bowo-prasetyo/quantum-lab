@@ -16,7 +16,7 @@ When choosing what to build or change, prefer the option that:
 4. **Is verifiable:** physics is covered by automated tests, and docs and in-app text describe what the code actually does.
 5. **Stays client-only and dependency-light:** static files on GitHub Pages, no build step, no back end.
 
-Glass Qubit is a sister app to [Physica](https://bowo-prasetyo.github.io/physics-lab/), which teaches space, time and motion. The two share their principles, including privacy, but not their code: see [the family document](FAMILY.md). What comes next is in [the roadmap](ROADMAP.md).
+Glass Qubit is a sister app to [Physica](https://bowo-prasetyo.github.io/physics-lab/), which teaches space, time and motion, and to [Quantica](https://bowo-prasetyo.github.io/quantum-mechanics/), which teaches the foundations of quantum physics. The three share their principles, including privacy, but not their code: see [the family document](FAMILY.md). What comes next is in [the roadmap](ROADMAP.md).
 
 ## Out of scope (for now)
 
