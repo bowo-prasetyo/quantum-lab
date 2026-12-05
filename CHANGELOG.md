@@ -10,6 +10,10 @@ Glass Qubit follows [semantic versioning](https://semver.org/). For a learning a
 
 ## Unreleased
 
+### Translations
+
+- **Indonesian: probability is *probabilitas* everywhere.** Five texts still wrote *peluang*, against the glossary: *Superposition*'s question, *Reading the Bloch sphere*'s note on Quantica's spin experiment, two texts in *Grover's search*, and Help's description of the probability graph. Quantica now writes *probabilitas* and *nilai harapan* too (the product owner's decision, December 2026), so the sister apps use the same terms; [docs/glossary-id.md](docs/glossary-id.md) says so.
+
 ### Formulas
 
 - **Concepts: an amplitude's probability is |*a*|², in every language.** *Amplitude* wrote the probability as |amplitude|², a word inside notation, which became |amplitudo|² in Indonesian and |振幅|² in Japanese. It now names the amplitude *a* and writes |*a*|², as the family rule asks. The earlier note that Glass Qubit's notation already followed the rule missed this one. `tests/notation.test.js` now reads every message and every lesson, Concepts and Help text. It fails when a language writes different notation from the English, and when notation holds a word other than a Pauli string (XX, ZᵢZⱼ) or a named function (cos). [docs/I18N.md](docs/I18N.md) says so.
