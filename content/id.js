@@ -37,7 +37,7 @@ export default {
         'Perhatikan probabilitas dan bola Bloch.',
         'Di tampilan {shotsView}, tekan {run100} beberapa kali.'
       ],
-      question: 'Setelah H, berapa peluang mengukur |0⟩ dan |1⟩?',
+      question: 'Setelah H, berapa probabilitas mengukur |0⟩ dan |1⟩?',
       options: [
         '100% |0⟩',
         '100% |1⟩',
@@ -147,7 +147,7 @@ export default {
       ],
       result: 'Gerbang fase memutar vektor mengelilingi sumbu z, jadi ketinggiannya (z = 0, pembagian 50/50) tetap sama dan ia bergerak 45° mengelilingi ekuator: x = y = 0,71. Utara adalah |0⟩, selatan adalah |1⟩, ekuator adalah 50/50, dan sudut kelilingnya adalah fase.',
       bridge: {
-        text: 'Di luar rangkaian: qubit dapat berupa spin sebuah atom, dan sumbu-sumbu bola Bloch lalu menjadi arah dalam ruang. Peluang atas sepanjang sumbu bersudut θ terhadap spin adalah cos²(θ/2), sama seperti peluang qubit memberi 0 adalah cos²(θ/2) ketika vektor Bloch-nya berjarak θ dari kutub utara. Quantica, aplikasi saudara tentang dasar-dasar fisika kuantum, mengukur spin dengan magnet sepanjang sumbu yang Anda pilih:',
+        text: 'Di luar rangkaian: qubit dapat berupa spin sebuah atom, dan sumbu-sumbu bola Bloch lalu menjadi arah dalam ruang. Probabilitas atas sepanjang sumbu bersudut θ terhadap spin adalah cos²(θ/2), sama seperti probabilitas qubit memberi 0 adalah cos²(θ/2) ketika vektor Bloch-nya berjarak θ dari kutub utara. Quantica, aplikasi saudara tentang dasar-dasar fisika kuantum, mengukur spin dengan magnet sepanjang sumbu yang Anda pilih:',
         link: 'Quantica: eksperimen Stern–Gerlach'
       }
     },
@@ -415,13 +415,13 @@ export default {
       goal: 'Temukan mana dari empat item yang ditandai, dengan satu putaran pencarian Grover.',
       why: 'Algoritma Grover mencari di antara N item dalam sekitar √N langkah, bukan N. Algoritma ini menunjukkan cara memperbesar probabilitas jawaban yang benar.',
       steps: [
-        'Penyiapan telah menempatkan kedua qubit dalam superposisi seimbang: masing-masing dari keempat item |00⟩, |01⟩, |10⟩, |11⟩ berpeluang 25%.',
+        'Penyiapan telah menempatkan kedua qubit dalam superposisi seimbang: masing-masing dari keempat item |00⟩, |01⟩, |10⟩, |11⟩ memiliki probabilitas 25%.',
         'Orakel: tandai |11⟩ dengan membalik tandanya. Tekan CZ (kontrol Q0, target Q1). Periksa tabel amplitudo: |11⟩ kini −0,5, tetapi setiap probabilitas masih 25%.',
         'Difusi, bagian 1: tekan H pada kedua qubit, lalu X pada kedua qubit. (Langkah 3 sampai 5 bersama-sama mencerminkan setiap amplitudo terhadap rata-ratanya, yang memperbesar amplitudo yang ditandai.)',
         'Difusi, bagian 2: balik lagi tanda |11⟩: tekan CZ.',
         'Difusi, bagian 3: X pada kedua qubit, lalu H pada kedua qubit.'
       ],
-      question: 'Empat item, satu ditandai. Setelah satu putaran pencarian Grover, berapa peluang mengukur item yang ditandai |11⟩?',
+      question: 'Empat item, satu ditandai. Setelah satu putaran pencarian Grover, berapa probabilitas mengukur item yang ditandai |11⟩?',
       options: [
         '25%, sama dengan menebak',
         '50%',
@@ -525,7 +525,7 @@ export default {
         title: 'Tampilan di lab',
         items: [
           ['Tabel amplitudo', 'Amplitudo, probabilitas, dan fase setiap keadaan basis. Baris bernilai nol ditampilkan abu-abu. {hideGlobalPhase}, di bawahnya, menampilkan fase relatif terhadap amplitudo bukan nol yang pertama; tampilan 3D dan tampilan Interferensi mengikutinya.'],
-          ['Grafik probabilitas', 'Satu batang per keadaan basis: peluang mengukurnya.'],
+          ['Grafik probabilitas', 'Satu batang per keadaan basis: probabilitas mengukurnya.'],
           ['Shot', 'Menjalankan keadaan saat ini berkali-kali (100 atau 1000 shot), mengukur setiap qubit setiap kali, lalu menghitung hasilnya, seperti yang dilakukan komputer kuantum sungguhan. Setiap batang adalah jumlah; garis di atasnya adalah probabilitas tepatnya. Keadaan di lab tidak berubah. Centang {readout} untuk mencatat beberapa bit secara salah, seperti pada perangkat keras sungguhan, dan {mitigate} untuk menghitung balik jumlahnya menjadi perkiraan probabilitas yang sebenarnya.'],
           ['Tampilan interferensi', 'Bagaimana gerbang terakhir menggabungkan amplitudo. Setiap amplitudo baru adalah jumlah lintasan dari amplitudo lama, digambar sebagai panah yang disambung ujung ke pangkal (warna menunjukkan fase). Panah yang searah saling menjumlahkan (konstruktif), yang berlawanan saling meniadakan (destruktif). Tampilan ini juga memberi probabilitas yang akan dimiliki hasilnya jika lintasan tidak berinterferensi.'],
           ['Bola Bloch', 'Satu per qubit. Kutub utara |0⟩, kutub selatan |1⟩, ekuator adalah superposisi 50/50, dan sudut kelilingnya adalah fase. Vektor dengan panjang 1 adalah keadaan murni. Vektor yang lebih pendek berarti qubit itu campuran: terbelit dengan qubit lainnya atau, setelah derau, sebagian teracak.'],

@@ -21,7 +21,7 @@ physics usage keeps them (*qubit*, *shot*). Quantum notation, gate names
 | basis state | keadaan basis | |
 | superposition | superposisi | |
 | amplitude | amplitudo | |
-| probability | probabilitas | |
+| probability | probabilitas | not *peluang*; the same in Quantica |
 | phase | fase | |
 | global phase | fase global | |
 | interference (constructive / destructive) | interferensi (konstruktif / destruktif) | |
@@ -47,7 +47,7 @@ physics usage keeps them (*qubit*, *shot*). Quantum notation, gate names
 | confusion matrix | matriks kebingungan | |
 | shot (one run) | shot | *100 shot* |
 | correlation | korelasi | |
-| expectation value | nilai harapan | |
+| expectation value | nilai harapan | not *nilai harap*; the same in Quantica |
 | mutual information | informasi bersama | |
 | entanglement entropy | entropi keterbelitan | |
 | circuit | sirkuit | |
