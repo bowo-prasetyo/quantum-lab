@@ -480,7 +480,7 @@ export default {
           ],
           [
             'Amplitude',
-            'Every basis state has a complex number called its amplitude. Its squared size, |amplitude|², is the probability of measuring that state. The probabilities always add up to 100%.'
+            'Every basis state has a complex number called its amplitude, a. Its squared size, |a|², is the probability of measuring that state. The probabilities always add up to 100%.'
           ],
           [
             'Superposition',

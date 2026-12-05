@@ -10,6 +10,10 @@ Glass Qubit follows [semantic versioning](https://semver.org/). For a learning a
 
 ## Unreleased
 
+### Formulas
+
+- **Concepts: an amplitude's probability is |*a*|², in every language.** *Amplitude* wrote the probability as |amplitude|², a word inside notation, which became |amplitudo|² in Indonesian and |振幅|² in Japanese. It now names the amplitude *a* and writes |*a*|², as the family rule asks. The earlier note that Glass Qubit's notation already followed the rule missed this one. `tests/notation.test.js` now reads every message and every lesson, Concepts and Help text. It fails when a language writes different notation from the English, and when notation holds a word other than a Pauli string (XX, ZᵢZⱼ) or a named function (cos). [docs/I18N.md](docs/I18N.md) says so.
+
 ### Privacy
 
 - **The prediction tally is kept for this session only, unless you choose otherwise.** Until now it was always kept in the browser. On the Lessons page, **Remember my predictions on this device** keeps it; while that is on, **Forget progress on this device** deletes it, and a note says that on a shared or school device the next person will see it. A tally saved before this change is kept, and shows the Forget control and the note. This is the same rule as Physica's.
