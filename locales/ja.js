@@ -26,6 +26,7 @@ export default {
   'help.version': 'Glass Qubit バージョン {version}',
   'help.changelog': '各バージョンの新機能',
   'help.sister': '同じラボから：{physica}。時計から相対性理論、膨張する宇宙まで、空間・時間・運動を探るインタラクティブな実験です。そして {quantica}。光電効果からスピン、ベルテストまで、量子物理の基礎を探る実験です。',
+  'help.instruments': '{name}：Bowo Prasetyo のアプリ一覧',
 
   // Shared pieces
   'list.separator': '、',

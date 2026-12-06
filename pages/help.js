@@ -5,13 +5,13 @@
 import { AppNav } from '../components/app-nav.js';
 import { helpText } from '../content.js';
 import { VERSION, CHANGELOG_URL } from '../version.js';
-import { SISTER_URLS } from '../family.js';
+import { SISTER_URLS, INSTRUMENTS_URL } from '../family.js';
 
 export const Help = {
   components: { AppNav },
 
   data() {
-    return { version: VERSION, changelogUrl: CHANGELOG_URL, sisterUrls: SISTER_URLS };
+    return { version: VERSION, changelogUrl: CHANGELOG_URL, sisterUrls: SISTER_URLS, instrumentsUrl: INSTRUMENTS_URL };
   },
 
   computed: {
@@ -48,6 +48,10 @@ export const Help = {
           <template #physica><a :href="sisterUrls.physica" lang="en">Physica</a></template>
           <template #quantica><a :href="sisterUrls.quantica" lang="en">Quantica</a></template>
         </i18n-t>
+      </p>
+
+      <p class="caption instruments">
+        <a :href="instrumentsUrl"><svg class="instruments-mark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 12 17 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><circle cx="12" cy="12" r="2" fill="currentColor" /></svg>{{ $t('help.instruments', { name: 'Instruments' }) }}</a>
       </p>
 
       <p class="caption app-version">

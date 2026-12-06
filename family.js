@@ -2,6 +2,14 @@
 // parameters, and no language parameter, since neither app reads one (each
 // uses the learner's saved or browser language).
 
+/**
+ * Instruments, the page that lists all the product owner's apps
+ * (docs/FAMILY.md, "How they connect"). Linked once, from the Help page
+ * below the sister apps. Plain: the page is in English only, so its link
+ * carries no language either.
+ */
+export const INSTRUMENTS_URL = 'https://bowo-prasetyo.github.io/projects/';
+
 export const SISTER_URLS = {
   physica: 'https://bowo-prasetyo.github.io/physics-lab/',
   quantica: 'https://bowo-prasetyo.github.io/quantum-mechanics/'

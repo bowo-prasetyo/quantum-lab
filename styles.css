@@ -720,6 +720,16 @@ button:disabled {
 .lesson-list a,
 .lesson-nav a,
 .card p a,
+.instruments a {
+  white-space: nowrap;
+}
+
+.instruments-mark {
+  display: inline-block;
+  vertical-align: -0.15em;
+  margin-right: 0.3em;
+}
+
 .caption a {
   color: var(--link);
 }

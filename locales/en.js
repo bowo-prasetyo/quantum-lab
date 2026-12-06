@@ -27,6 +27,7 @@ export default {
   'help.version': 'Glass Qubit version {version}',
   'help.changelog': 'What’s new in each version',
   'help.sister': 'From the same lab: {physica}, interactive experiments on space, time and motion, from clocks to relativity and the expanding universe; and {quantica}, experiments on the foundations of quantum physics, from the photoelectric effect to spin and the Bell test.',
+  'help.instruments': '{name}, all apps by Bowo Prasetyo',
 
   // Shared pieces
   'list.separator': ', ',

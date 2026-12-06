@@ -73,6 +73,7 @@ Physica and Quantica meet at classical prerequisites (momentum, energy, waves) a
   - Glass Qubit's *Correlation is not entanglement* → Quantica's *Bell test*: whether answers each qubit carried from the start could explain the matching results.
 
   A bridge breaks if the page it points to moves, so each app's tests check the addresses it links to, and Glass Qubit's tests check that every lesson its sisters link to still exists.
+- **Instruments.** Each app also links once, from the same quiet place as its sister links, to [Instruments](https://bowo-prasetyo.github.io/projects/), the page that lists all the product owner's apps, sisters and others. The link is plain, with a small one-colour dial (Instruments' mark) in the app's own text colour, and carries no tracking or language parameters (the page is in English only). Its label is translated: *Instruments, all apps by Bowo Prasetyo*.
 - **A link is not coverage.** No app counts another's content towards its own outcomes or coverage, and none teaches another's subject.
 
 ## Brand family

@@ -26,6 +26,7 @@ export default {
   'help.version': 'Glass Qubit versi {version}',
   'help.changelog': 'Yang baru di setiap versi',
   'help.sister': 'Dari lab yang sama: {physica}, eksperimen interaktif tentang ruang, waktu, dan gerak, dari jam hingga relativitas dan alam semesta yang mengembang; dan {quantica}, eksperimen tentang dasar-dasar fisika kuantum, dari efek fotolistrik hingga spin dan uji Bell.',
+  'help.instruments': '{name}, semua aplikasi Bowo Prasetyo',
 
   // Shared pieces
   'list.separator': ', ',
