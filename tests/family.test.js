@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 import en from '../locales/en.js';
 import { LOCALES } from '../locales/index.js';
 import { LESSONS } from '../lessons.js';
-import { SISTER_URLS, sisterPageUrl, LINKED_FROM_SISTERS } from '../family.js';
+import { SISTER_URLS, INSTRUMENTS_URL, sisterPageUrl, LINKED_FROM_SISTERS } from '../family.js';
 
 const help = readFileSync(new URL('../pages/help.js', import.meta.url), 'utf8');
 
@@ -23,6 +23,14 @@ test('the Help page links to Physica and Quantica with plain addresses', () => {
   });
   for (const name of ['physica', 'quantica']) {
     assert.match(help, new RegExp(`<template #${name}><a :href="sisterUrls\\.${name}" lang="en">`));
+  }
+});
+
+test('the Help page links to Instruments, the page of all the apps, with a plain address', () => {
+  assert.equal(INSTRUMENTS_URL, 'https://bowo-prasetyo.github.io/projects/');
+  assert.match(help, /<a :href="instrumentsUrl"><svg class="instruments-mark"[^>]*aria-hidden="true"/);
+  for (const [code, { messages }] of Object.entries(LOCALES)) {
+    assert.match(messages['help.instruments'], /\{name\}/, `help.instruments in ${code}`);
   }
 });
 

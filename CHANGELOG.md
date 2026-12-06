@@ -10,6 +10,10 @@ Glass Qubit follows [semantic versioning](https://semver.org/). For a learning a
 
 ## Unreleased
 
+### Instruments
+
+- **Help links to Instruments,** the page that lists all the product owner's apps: "Instruments, all apps by Bowo Prasetyo", below the sister apps, with a small dial (Instruments' mark) in the text colour, in English, Indonesian and Japanese. The link is plain, with no tracking or language parameters, since the page is in English only. The [family document](docs/FAMILY.md) records it under *How they connect*, with the same text as in Physica and Quantica. `tests/family.test.js` and `tests/browser/sisters.browser.test.js` check the link in every language.
+
 ### Translations
 
 - **Indonesian: probability is *probabilitas* everywhere.** Five texts still wrote *peluang*, against the glossary: *Superposition*'s question, *Reading the Bloch sphere*'s note on Quantica's spin experiment, two texts in *Grover's search*, and Help's description of the probability graph. Quantica now writes *probabilitas* and *nilai harapan* too (the product owner's decision, December 2026), so the sister apps use the same terms; [docs/glossary-id.md](docs/glossary-id.md) says so.

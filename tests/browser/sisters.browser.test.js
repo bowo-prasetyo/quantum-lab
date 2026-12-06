@@ -50,6 +50,23 @@ describe('sister apps on the Help page', () => {
   }
 });
 
+describe('Instruments on the Help page', () => {
+  for (const [lang, text] of [['en', 'Instruments, all apps by Bowo Prasetyo'], ['id', 'Instruments, semua aplikasi Bowo Prasetyo'], ['ja', 'Instruments：Bowo Prasetyo のアプリ一覧']]) {
+    test(`links to the page of all the apps (${lang})`, async () => {
+      const page = await (await newContext(env.browser)).newPage();
+      try {
+        await page.goto(env.base + `?lang=${lang}#/help`);
+        const link = page.locator('.instruments a');
+        await link.waitFor();
+        assert.equal((await link.innerText()).trim(), text);
+        assert.equal(await link.getAttribute('href'), 'https://bowo-prasetyo.github.io/projects/');
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
 describe('content bridges to Quantica', () => {
   const BRIDGES = [
     ['en', 'bloch-sphere', 'Quantica: the Stern–Gerlach experiment', 'https://bowo-prasetyo.github.io/quantum-mechanics/#/spin/stern-gerlach'],
