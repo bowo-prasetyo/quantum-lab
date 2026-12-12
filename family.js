@@ -6,10 +6,20 @@
 /**
  * Instruments, the page that lists all the product owner's apps
  * (docs/FAMILY.md, "How they connect"). Linked once, from the Help page
- * below the sister apps. Plain: the page is in English only, so its link
- * carries no language either.
+ * below the sister apps. Plain, with no tracking or query parameters. The
+ * page has an address in Indonesian and Japanese too, so the link opens it
+ * in the learner's language.
  */
 export const INSTRUMENTS_URL = 'https://bowo-prasetyo.github.io/projects/';
+
+// Where Instruments is in each language: a folder under its English address.
+// Any other language, the pseudo-locale included, gets the English page.
+const INSTRUMENTS_FOLDER = { id: 'id/', ja: 'ja/' };
+
+/** Instruments, in the learner's language. */
+export function instrumentsUrl(locale) {
+  return INSTRUMENTS_URL + (INSTRUMENTS_FOLDER[locale] ?? '');
+}
 
 export const SISTER_URLS = {
   physica: 'https://bowo-prasetyo.github.io/physics-lab/',

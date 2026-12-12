@@ -10,6 +10,10 @@ Glass Qubit follows [semantic versioning](https://semver.org/). For a learning a
 
 ## Unreleased
 
+### Instruments in the learner's language
+
+- **Help's link to Instruments opens it in the learner's language,** now that the page has an Indonesian and a Japanese version: `…/projects/id/` and `…/projects/ja/`, and `…/projects/` in English (and in the pseudo-locale). It still carries no tracking or query parameters. The [family document](docs/FAMILY.md) says so, with the same text as in Physica and Quantica. `tests/family.test.js` and `tests/browser/sisters.browser.test.js` check the address in every language.
+
 ### Languages
 
 - **The family document says how each app gives a language its address** (principle 6, with the same text in Physica and Quantica): Physica and Quantica now give every page an address in each language, such as `…/quantum-mechanics/ja/spin/stern-gerlach/`, and write each as a page when they are built; Glass Qubit keeps `?lang=`, which all three apps read. Glass Qubit's links to them are unchanged: Physica and Quantica turn `?lang=ja#/…` into their new address for that page.

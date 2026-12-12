@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 import en from '../locales/en.js';
 import { LOCALES } from '../locales/index.js';
 import { LESSONS } from '../lessons.js';
-import { SISTER_URLS, INSTRUMENTS_URL, sisterUrl, sisterPageUrl, LINKED_FROM_SISTERS } from '../family.js';
+import { SISTER_URLS, INSTRUMENTS_URL, instrumentsUrl, sisterUrl, sisterPageUrl, LINKED_FROM_SISTERS } from '../family.js';
 
 const help = readFileSync(new URL('../pages/help.js', import.meta.url), 'utf8');
 
@@ -29,8 +29,17 @@ test('the Help page links to Physica and Quantica in the learner\'s language', (
   }
 });
 
-test('the Help page links to Instruments, the page of all the apps, with a plain address', () => {
+test('the Help page links to Instruments, the page of all the apps, in the learner\'s language, with a plain address', () => {
   assert.equal(INSTRUMENTS_URL, 'https://bowo-prasetyo.github.io/projects/');
+  assert.equal(instrumentsUrl('en'), 'https://bowo-prasetyo.github.io/projects/');
+  assert.equal(instrumentsUrl('id'), 'https://bowo-prasetyo.github.io/projects/id/');
+  assert.equal(instrumentsUrl('ja'), 'https://bowo-prasetyo.github.io/projects/ja/');
+  assert.equal(instrumentsUrl('en-XA'), 'https://bowo-prasetyo.github.io/projects/');
+  for (const code of Object.keys(LOCALES)) {
+    const url = new URL(instrumentsUrl(code));
+    assert.equal(url.search + url.hash, '', `no parameters in ${code}`);
+  }
+  assert.match(help, /instrumentsUrl\(\) \{\s*return instrumentsUrl\(this\.\$locale\);/);
   assert.match(help, /<a :href="instrumentsUrl"><svg class="instruments-mark"[^>]*aria-hidden="true"/);
   for (const [code, { messages }] of Object.entries(LOCALES)) {
     assert.match(messages['help.instruments'], /\{name\}/, `help.instruments in ${code}`);
