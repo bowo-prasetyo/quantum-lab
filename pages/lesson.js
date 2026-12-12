@@ -63,7 +63,7 @@ export const Lesson = {
     // Where the idea continues in a sister app, if it does (docs/FAMILY.md)
     bridgeUrl() {
       const bridge = this.lesson.bridge;
-      return bridge ? sisterPageUrl(bridge.app, bridge.path) : null;
+      return bridge ? sisterPageUrl(bridge.app, bridge.path, this.$locale) : null;
     },
     partTitle() {
       return partTitle(this.lesson.part);

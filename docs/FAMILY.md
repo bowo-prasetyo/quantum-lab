@@ -31,6 +31,7 @@ All three apps keep all of these. A change that breaks one of them in any app ne
 5. **Claim nothing unmeasured.** Documents describe what exists and what it is designed to do, never that it improves learning, until learners have been observed using it.
 6. **The same languages.** English, Bahasa Indonesia and Japanese, with every word a learner reads or hears translated, including accessible labels.
    - **Formulas hold symbols, not words.** A formula reads the same in every language: symbols, numbers with English digits and international unit symbols (m, eV, km/s/Mpc). A word in a formula becomes a symbol (`f_\text{e}`, not `f_\text{emitted}`) or moves into the sentence around it (*per metre*, *the spatial part*), and translated text beside the formula defines every symbol (“where *f*ₑ is the emitted frequency”). Standard abbreviations that Indonesian and Japanese texts also use unchanged (GR, max, min) may stay. An app that writes formulas in TeX keeps the list of the abbreviations it uses, and its tests fail on any other word in a formula. Quantum notation (|0⟩, ⟨Z⟩, Tr ρ², gate names) already follows this rule.
+   - **Each language has its own address.** `?lang=en`, `?lang=id` or `?lang=ja` opens an app in that language, before the learner's saved choice and the browser's languages; the address without it follows those. Choosing a language in the app removes the parameter, so the choice sticks. So that search engines can find each language, every app lists these addresses in its page (`hreflang` links) and in a sitemap, and its page description follows the language.
 7. **Accessible.** Keyboard use, screen-reader text for visual results, WCAG AA contrast, and never colour alone to carry meaning.
 8. **The same audience.** Curious beginners: high-school and first-year university learners, self-learners, and the teachers who work with them.
 
@@ -65,8 +66,8 @@ Physica and Quantica meet at classical prerequisites (momentum, energy, waves) a
 
 ## How they connect
 
-- **Plain links.** Each app links to the others from one quiet place: Physica from its footer, Glass Qubit from its Help page, Quantica from its footer. The links carry no tracking parameters.
-- **Content bridges.** Where an idea genuinely continues in another app, a page may point to it once, in its *Meaning* or explanation, saying what carries over. The link opens that page directly, in the learner's language where the other app reads one. The bridges so far:
+- **Plain links.** Each app links to the others from one quiet place: Physica from its footer, Glass Qubit from its Help page, Quantica from its footer. The links carry no tracking parameters, only the learner's language (`?lang=id`), so the other app opens in the language they are reading.
+- **Content bridges.** Where an idea genuinely continues in another app, a page may point to it once, in its *Meaning* or explanation, saying what carries over. The link opens that page directly, in the learner's language. The bridges so far:
   - Physica's *Comparing clocks* → Glass Qubit's *Phase you can see: interference*: an atomic clock's atoms are two-level systems read by interference, as a qubit is.
   - Quantica's *Stern–Gerlach experiment* ⇄ Glass Qubit's *Reading the Bloch sphere*: a spin ½ is a two-level system, and its probability of up along an axis at angle θ is cos²(θ/2), as a qubit's probability of 0 is when its Bloch vector is θ from the north pole.
   - Quantica's *Bell test* → Glass Qubit's *Bell pair* and *Correlation is not entanglement*: the singlet is one of the Bell states, which Glass Qubit builds in a circuit; matching results alone do not prove entanglement.

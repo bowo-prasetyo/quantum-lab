@@ -10,6 +10,11 @@ Glass Qubit follows [semantic versioning](https://semver.org/). For a learning a
 
 ## Unreleased
 
+### Languages
+
+- **Each language's address is listed for search engines** (agreed: the product owner's decision, December 2026; principle 6 of [docs/FAMILY.md](docs/FAMILY.md) gains the rule, with the same text in Physica and Quantica). Glass Qubit already opened in the language of `?lang=en`, `?lang=id` or `?lang=ja`, and translated its title and description; `index.html` now names the three addresses and the default (`hreflang` links), and a new `sitemap.xml` lists them, so a search engine can find the Indonesian and Japanese pages. `tests/language-address.test.js` keeps both in step with the languages. Until now a search engine saw only the English start page.
+- **Links to Physica and Quantica carry the learner's language,** now that both read `?lang=` too: the Help page's links and the two lessons' links to Quantica's experiments open in the language the learner is reading.
+
 ### Instruments
 
 - **Help links to Instruments,** the page that lists all the product owner's apps: "Instruments, all apps by Bowo Prasetyo", below the sister apps, with a small dial (Instruments' mark) in the text colour, in English, Indonesian and Japanese. The link is plain, with no tracking or language parameters, since the page is in English only. The [family document](docs/FAMILY.md) records it under *How they connect*, with the same text as in Physica and Quantica. `tests/family.test.js` and `tests/browser/sisters.browser.test.js` check the link in every language.

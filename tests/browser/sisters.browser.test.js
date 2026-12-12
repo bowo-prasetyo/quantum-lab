@@ -1,7 +1,8 @@
 // Browser test: the Help page links to both sister apps, Physica and
-// Quantica (docs/FAMILY.md), with plain addresses, in English and in each
-// translation; and two lessons bridge to the Quantica experiment where
-// their idea continues, once the learner has predicted.
+// Quantica (docs/FAMILY.md), with plain addresses that carry only the
+// learner's language, in English and in each translation; and two lessons
+// bridge to the Quantica experiment where their idea continues, in the
+// learner's language, once the learner has predicted.
 
 import { before, after, describe } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,9 +13,10 @@ let env;
 before(async () => { env = await startBrowser(); });
 after(() => env.close());
 
-const LINKS = [
-  ['Physica', 'https://bowo-prasetyo.github.io/physics-lab/'],
-  ['Quantica', 'https://bowo-prasetyo.github.io/quantum-mechanics/']
+/** The links in one language: each sister opens in it (principle 6). */
+const links = lang => [
+  ['Physica', `https://bowo-prasetyo.github.io/physics-lab/?lang=${lang}`],
+  ['Quantica', `https://bowo-prasetyo.github.io/quantum-mechanics/?lang=${lang}`]
 ];
 
 async function sisterLinks(page) {
@@ -28,7 +30,7 @@ describe('sister apps on the Help page', () => {
       const line = page.locator('.sister-app');
       assert.ok((await line.innerText()).startsWith('From the same lab: Physica, '));
       assert.match(await line.innerText(), /; and Quantica, experiments on the foundations of quantum physics/);
-      assert.deepEqual(await sisterLinks(page), LINKS);
+      assert.deepEqual(await sisterLinks(page), links('en'));
       assert.deepEqual(errors, []);
     } finally {
       await page.context().close();
@@ -42,7 +44,7 @@ describe('sister apps on the Help page', () => {
         await page.goto(env.base + `?lang=${lang}#/help`);
         await page.locator('.sister-app').waitFor();
         assert.ok((await page.locator('.sister-app').innerText()).startsWith(start));
-        assert.deepEqual(await sisterLinks(page), LINKS);
+        assert.deepEqual(await sisterLinks(page), links(lang));
       } finally {
         await page.context().close();
       }
@@ -69,8 +71,8 @@ describe('Instruments on the Help page', () => {
 
 describe('content bridges to Quantica', () => {
   const BRIDGES = [
-    ['en', 'bloch-sphere', 'Quantica: the Stern–Gerlach experiment', 'https://bowo-prasetyo.github.io/quantum-mechanics/#/spin/stern-gerlach'],
-    ['ja', 'correlation-vs-entanglement', 'Quantica：ベルテスト', 'https://bowo-prasetyo.github.io/quantum-mechanics/#/entanglement/bell-test']
+    ['en', 'bloch-sphere', 'Quantica: the Stern–Gerlach experiment', 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=en#/spin/stern-gerlach'],
+    ['ja', 'correlation-vs-entanglement', 'Quantica：ベルテスト', 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=ja#/entanglement/bell-test']
   ];
   for (const [lang, id, text, href] of BRIDGES) {
     test(`${id} links to Quantica after the prediction (${lang})`, async () => {
