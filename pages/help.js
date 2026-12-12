@@ -5,16 +5,20 @@
 import { AppNav } from '../components/app-nav.js';
 import { helpText } from '../content.js';
 import { VERSION, CHANGELOG_URL } from '../version.js';
-import { SISTER_URLS, INSTRUMENTS_URL } from '../family.js';
+import { sisterUrl, INSTRUMENTS_URL } from '../family.js';
 
 export const Help = {
   components: { AppNav },
 
   data() {
-    return { version: VERSION, changelogUrl: CHANGELOG_URL, sisterUrls: SISTER_URLS, instrumentsUrl: INSTRUMENTS_URL };
+    return { version: VERSION, changelogUrl: CHANGELOG_URL, instrumentsUrl: INSTRUMENTS_URL };
   },
 
   computed: {
+    // The sister apps, opening in the learner's language (docs/FAMILY.md)
+    sisterUrls() {
+      return { physica: sisterUrl('physica', this.$locale), quantica: sisterUrl('quantica', this.$locale) };
+    },
     // In the current language, with button and view names filled in
     page() {
       return helpText();

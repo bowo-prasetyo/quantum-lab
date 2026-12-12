@@ -55,6 +55,21 @@ export function availableLocales({ includePseudo = false } = {}) {
   return Object.keys(LOCALES).filter(code => includePseudo || !LOCALES[code].pseudo);
 }
 
+/**
+ * Where Glass Qubit is published. Each language has its own address,
+ * ?lang=id (docs/FAMILY.md, principle 6), so a link or a search engine can
+ * open Glass Qubit in that language; the address with no lang follows the
+ * learner's saved or browser language (detectLocale). index.html lists these
+ * addresses for search engines (hreflang), as does sitemap.xml;
+ * tests/language-address.test.js checks both.
+ */
+export const SITE_URL = 'https://bowo-prasetyo.github.io/quantum-lab/';
+
+/** Glass Qubit's address in one language, or with no language for the default. */
+export function languageAddress(code) {
+  return code ? `${SITE_URL}?lang=${code}` : SITE_URL;
+}
+
 /** The language's name in that language, e.g. "English". */
 export function localeName(code) {
   return LOCALES[code]?.name ?? code;

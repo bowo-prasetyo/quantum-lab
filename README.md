@@ -385,6 +385,7 @@ To upgrade a library:
 ```text
 quantum-lab/
 ├── index.html
+├── sitemap.xml            # The address of each language, for search engines (docs/I18N.md)
 ├── version.js             # The released version, shown on the Help page
 ├── CHANGELOG.md           # What changed in each version
 ├── .nojekyll              # Tells GitHub Pages to serve the files as they are

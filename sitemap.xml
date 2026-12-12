@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glass Qubit in each language (docs/FAMILY.md, principle 6). tests/language-address.test.js checks it against i18n.js. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://bowo-prasetyo.github.io/quantum-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/quantum-lab/" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/quantum-lab/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/quantum-lab/" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/quantum-lab/?lang=id</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/quantum-lab/" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/quantum-lab/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/quantum-lab/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/quantum-lab/" />
+  </url>
+</urlset>

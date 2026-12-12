@@ -1,7 +1,7 @@
 // Links between Glass Qubit and its sister apps (docs/FAMILY.md): the Help
 // page's plain links, and the content bridges between lessons and the
-// sisters' pages. The addresses are plain: no tracking or language
-// parameters. i18n.test.js checks the translations of the Help sentence keep
+// sisters' pages. The addresses are plain: no tracking parameters, only the
+// learner's language, which all three apps read (principle 6). i18n.test.js checks the translations of the Help sentence keep
 // both placeholders.
 // Run with: npm test
 
@@ -12,15 +12,18 @@ import { readFileSync } from 'node:fs';
 import en from '../locales/en.js';
 import { LOCALES } from '../locales/index.js';
 import { LESSONS } from '../lessons.js';
-import { SISTER_URLS, INSTRUMENTS_URL, sisterPageUrl, LINKED_FROM_SISTERS } from '../family.js';
+import { SISTER_URLS, INSTRUMENTS_URL, sisterUrl, sisterPageUrl, LINKED_FROM_SISTERS } from '../family.js';
 
 const help = readFileSync(new URL('../pages/help.js', import.meta.url), 'utf8');
 
-test('the Help page links to Physica and Quantica with plain addresses', () => {
+test('the Help page links to Physica and Quantica in the learner\'s language', () => {
   assert.deepEqual(SISTER_URLS, {
     physica: 'https://bowo-prasetyo.github.io/physics-lab/',
     quantica: 'https://bowo-prasetyo.github.io/quantum-mechanics/'
   });
+  assert.equal(sisterUrl('physica', 'ja'), 'https://bowo-prasetyo.github.io/physics-lab/?lang=ja');
+  assert.equal(sisterUrl('quantica', 'id'), 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=id');
+  assert.match(help, /physica: sisterUrl\('physica', this\.\$locale\), quantica: sisterUrl\('quantica', this\.\$locale\)/);
   for (const name of ['physica', 'quantica']) {
     assert.match(help, new RegExp(`<template #${name}><a :href="sisterUrls\\.${name}" lang="en">`));
   }
@@ -39,10 +42,10 @@ test('the sister-app sentence names both apps', () => {
 });
 
 test('two lessons bridge to Quantica: the Bloch sphere to Stern–Gerlach, correlation to the Bell test', () => {
-  const bridges = LESSONS.filter(l => l.bridge).map(l => [l.id, sisterPageUrl(l.bridge.app, l.bridge.path)]);
+  const bridges = LESSONS.filter(l => l.bridge).map(l => [l.id, sisterPageUrl(l.bridge.app, l.bridge.path, 'ja')]);
   assert.deepEqual(bridges, [
-    ['bloch-sphere', 'https://bowo-prasetyo.github.io/quantum-mechanics/#/spin/stern-gerlach'],
-    ['correlation-vs-entanglement', 'https://bowo-prasetyo.github.io/quantum-mechanics/#/entanglement/bell-test']
+    ['bloch-sphere', 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=ja#/spin/stern-gerlach'],
+    ['correlation-vs-entanglement', 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=ja#/entanglement/bell-test']
   ]);
 });
 

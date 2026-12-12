@@ -1,6 +1,7 @@
 // Glass Qubit's sister apps (docs/FAMILY.md). Plain links: no tracking
-// parameters, and no language parameter, since neither app reads one (each
-// uses the learner's saved or browser language).
+// parameters, only the learner's language. All three apps read ?lang=
+// (FAMILY.md, principle 6), so the other app opens in the language the
+// learner is already reading.
 
 /**
  * Instruments, the page that lists all the product owner's apps
@@ -15,13 +16,18 @@ export const SISTER_URLS = {
   quantica: 'https://bowo-prasetyo.github.io/quantum-mechanics/'
 };
 
+/** A sister app's start page, in the learner's language. */
+export function sisterUrl(app, locale) {
+  return `${SISTER_URLS[app]}?lang=${locale}`;
+}
+
 /**
- * One page of a sister app, for a content bridge (a lesson's `bridge` in
- * lessons.js). Both sisters use hash addresses, such as
- * #/spin/stern-gerlach in Quantica.
+ * One page of a sister app, in the learner's language, for a content bridge
+ * (a lesson's `bridge` in lessons.js). Both sisters use hash addresses, such
+ * as #/spin/stern-gerlach in Quantica; the language comes before the hash.
  */
-export function sisterPageUrl(app, path) {
-  return `${SISTER_URLS[app]}#${path}`;
+export function sisterPageUrl(app, path, locale) {
+  return `${sisterUrl(app, locale)}#${path}`;
 }
 
 /**
