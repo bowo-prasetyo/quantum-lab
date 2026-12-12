@@ -12,6 +12,7 @@ Glass Qubit follows [semantic versioning](https://semver.org/). For a learning a
 
 ### Languages
 
+- **The family document says how each app gives a language its address** (principle 6, with the same text in Physica and Quantica): Physica and Quantica now give every page an address in each language, such as `…/quantum-mechanics/ja/spin/stern-gerlach/`, and write each as a page when they are built; Glass Qubit keeps `?lang=`, which all three apps read. Glass Qubit's links to them are unchanged: Physica and Quantica turn `?lang=ja#/…` into their new address for that page.
 - **Each language's address is listed for search engines** (agreed: the product owner's decision, December 2026; principle 6 of [docs/FAMILY.md](docs/FAMILY.md) gains the rule, with the same text in Physica and Quantica). Glass Qubit already opened in the language of `?lang=en`, `?lang=id` or `?lang=ja`, and translated its title and description; `index.html` now names the three addresses and the default (`hreflang` links), and a new `sitemap.xml` lists them, so a search engine can find the Indonesian and Japanese pages. `tests/language-address.test.js` keeps both in step with the languages. Until now a search engine saw only the English start page.
 - **Links to Physica and Quantica carry the learner's language,** now that both read `?lang=` too: the Help page's links and the two lessons' links to Quantica's experiments open in the language the learner is reading.
 
