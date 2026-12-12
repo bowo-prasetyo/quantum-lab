@@ -5,17 +5,20 @@
 import { AppNav } from '../components/app-nav.js';
 import { helpText } from '../content.js';
 import { VERSION, CHANGELOG_URL } from '../version.js';
-import { sisterUrl, INSTRUMENTS_URL } from '../family.js';
+import { sisterUrl, instrumentsUrl } from '../family.js';
 
 export const Help = {
   components: { AppNav },
 
   data() {
-    return { version: VERSION, changelogUrl: CHANGELOG_URL, instrumentsUrl: INSTRUMENTS_URL };
+    return { version: VERSION, changelogUrl: CHANGELOG_URL };
   },
 
   computed: {
     // The sister apps, opening in the learner's language (docs/FAMILY.md)
+    instrumentsUrl() {
+      return instrumentsUrl(this.$locale);
+    },
     sisterUrls() {
       return { physica: sisterUrl('physica', this.$locale), quantica: sisterUrl('quantica', this.$locale) };
     },

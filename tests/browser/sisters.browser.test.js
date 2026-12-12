@@ -53,7 +53,11 @@ describe('sister apps on the Help page', () => {
 });
 
 describe('Instruments on the Help page', () => {
-  for (const [lang, text] of [['en', 'Instruments, all apps by Bowo Prasetyo'], ['id', 'Instruments, semua aplikasi Bowo Prasetyo'], ['ja', 'Instruments：Bowo Prasetyo のアプリ一覧']]) {
+  for (const [lang, text, href] of [
+    ['en', 'Instruments, all apps by Bowo Prasetyo', 'https://bowo-prasetyo.github.io/projects/'],
+    ['id', 'Instruments, semua aplikasi Bowo Prasetyo', 'https://bowo-prasetyo.github.io/projects/id/'],
+    ['ja', 'Instruments：Bowo Prasetyo のアプリ一覧', 'https://bowo-prasetyo.github.io/projects/ja/']
+  ]) {
     test(`links to the page of all the apps (${lang})`, async () => {
       const page = await (await newContext(env.browser)).newPage();
       try {
@@ -61,7 +65,7 @@ describe('Instruments on the Help page', () => {
         const link = page.locator('.instruments a');
         await link.waitFor();
         assert.equal((await link.innerText()).trim(), text);
-        assert.equal(await link.getAttribute('href'), 'https://bowo-prasetyo.github.io/projects/');
+        assert.equal(await link.getAttribute('href'), href);
       } finally {
         await page.context().close();
       }
