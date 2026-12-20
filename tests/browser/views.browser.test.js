@@ -153,6 +153,7 @@ describe('Hide global phase', () => {
 
   test('Grover\'s marked amplitude reads 1 instead of −1', () =>
     withLab('#/lessons/grover', async page => {
+      await page.locator('.option').first().click();
       await page.getByRole('button', { name: 'Show me' }).click();
       // Show me plays its ten steps half a second apart
       await ampRow(page, '|11⟩').filter({ hasText: '−1.000 + 0.000i' }).waitFor({ timeout: 15000 });

@@ -74,19 +74,24 @@ describe('Instruments on the Help page', () => {
 });
 
 describe('content bridges to Quantica', () => {
+  // The last item names the button that brings the evidence: Show me, or
+  // Check my result in a lesson with no steps
   const BRIDGES = [
-    ['en', 'bloch-sphere', 'Quantica: the Stern–Gerlach experiment', 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=en#/spin/stern-gerlach'],
-    ['ja', 'correlation-vs-entanglement', 'Quantica：ベルテスト', 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=ja#/entanglement/bell-test']
+    ['en', 'bloch-sphere', 'Quantica: the Stern–Gerlach experiment', 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=en#/spin/stern-gerlach', 'Show me'],
+    ['ja', 'correlation-vs-entanglement', 'Quantica：ベルテスト', 'https://bowo-prasetyo.github.io/quantum-mechanics/?lang=ja#/entanglement/bell-test', '結果を確認']
   ];
-  for (const [lang, id, text, href] of BRIDGES) {
-    test(`${id} links to Quantica after the prediction (${lang})`, async () => {
+  for (const [lang, id, text, href, evidence] of BRIDGES) {
+    test(`${id} links to Quantica after the prediction and the evidence (${lang})`, async () => {
       const page = await (await newContext(env.browser)).newPage();
       try {
         await page.goto(env.base + `?lang=${lang}#/lessons/${id}`);
         await page.locator('.predict .option').first().waitFor();
-        // The explanation, and the bridge with it, come after the prediction
+        // The explanation, and the bridge with it, come after the prediction and the evidence
         assert.equal(await page.locator('.bridge-link a').count(), 0);
         await page.locator('.predict .option').first().click();
+        await page.locator('.predict .verdict').waitFor();
+        assert.equal(await page.locator('.bridge-link a').count(), 0, 'not before the evidence');
+        await page.getByRole('button', { name: evidence, exact: true }).click();
         const link = page.locator('.bridge-link a');
         await link.waitFor();
         assert.deepEqual([await link.textContent(), await link.getAttribute('href')], [text, href]);
@@ -102,7 +107,8 @@ describe('content bridges to Quantica', () => {
     try {
       await page.goto(env.base + '#/lessons/bell-pair');
       await page.locator('.predict .option').first().click();
-      await page.locator('.predict .verdict').waitFor();
+      await page.getByRole('button', { name: 'Show me', exact: true }).click();
+      await page.locator('.check-result.pass').waitFor({ timeout: 10000 });
       assert.equal(await page.locator('.bridge, .bridge-link').count(), 0);
     } finally {
       await page.context().close();

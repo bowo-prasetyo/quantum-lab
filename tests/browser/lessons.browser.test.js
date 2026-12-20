@@ -75,10 +75,16 @@ describe('every lesson in the browser', () => {
         const blochSpheres = await page.locator('.bloch-row canvas').count();
         assert.equal(blochSpheres, lesson.panels.includes('bloch') ? lesson.n : 0, 'Bloch spheres');
 
-        // Predicting the right answer is confirmed, and the explanation appears
+        // Show me and Check wait for a prediction
+        assert.ok(await page.getByRole('button', { name: 'Check my result' }).isDisabled(), 'Check waits for a prediction');
+        assert.ok(await page.getByText('Make your prediction in step 1 first.').isVisible());
+
+        // Predicting locks the answer in, but gives nothing away before the evidence
         await page.locator('.option').nth(lesson.predict.answer).click();
-        await assert.doesNotReject(page.getByText('✓ Right!').waitFor({ timeout: 2000 }));
-        assert.ok(await page.getByRole('heading', { name: '3. What happened' }).isVisible());
+        await page.getByText('Your prediction is locked in.').waitFor({ timeout: 2000 });
+        assert.equal(await page.getByText('✓ Right!').count(), 0, 'no verdict before the evidence');
+        assert.equal(await page.getByRole('heading', { name: '3. What happened' }).count(), 0, 'no explanation before the evidence');
+        assert.equal(await page.locator('.option.right, .option.wrong').count(), 0, 'no option marked before the evidence');
 
         // Show me: the app runs the steps and reports the expected result
         if (lesson.ops.length) {
@@ -92,6 +98,10 @@ describe('every lesson in the browser', () => {
         assert.ok(text.includes('That’s the expected result'), `check result:\n${text}`);
         assert.equal(await page.locator('.check-result li', { hasText: '✗' }).count(), 0, text);
 
+        // The evidence is in: the prediction is confirmed, and the explanation appears
+        await assert.doesNotReject(page.getByText('✓ Right!').waitFor({ timeout: 2000 }));
+        assert.ok(await page.getByRole('heading', { name: '3. What happened' }).isVisible());
+
         assert.deepEqual(errors, [], 'page errors');
       } finally {
         await page.context().close();
@@ -101,13 +111,26 @@ describe('every lesson in the browser', () => {
 });
 
 describe('lesson flow', () => {
-  test('a wrong prediction is marked, and the tally shows on the lesson list', async () => {
+  test('a wrong prediction is marked after the evidence, and the tally shows on the lesson list', async () => {
     const lesson = LESSONS[0];
     const wrong = lesson.predict.answer === 0 ? 1 : 0;
     const { page, errors } = await openPage(`#/lessons/${lesson.id}`);
     try {
       await page.locator('.option').nth(wrong).click();
-      await page.getByText('✗ Not quite.').waitFor({ timeout: 2000 });
+      await page.getByText('Your prediction is locked in.').waitFor({ timeout: 2000 });
+
+      // Before the evidence, the lesson list doesn't give the answer away either
+      await page.getByRole('link', { name: 'Lessons', exact: true }).first().click();
+      await page.locator('.lesson-list').first().waitFor();
+      assert.equal(await page.locator('.tally').count(), 0, 'no tally before the evidence');
+      assert.equal(await page.locator('.lesson-list .badge').count(), 0, 'no right or wrong before the evidence');
+
+      // Back in the lesson, the prediction is kept, and the evidence marks it
+      await page.goto(base + `#/lessons/${lesson.id}`);
+      await page.locator('h1').waitFor();
+      assert.ok(await page.locator('.option').nth(wrong).isDisabled(), 'still locked in');
+      await page.getByRole('button', { name: 'Show me' }).click();
+      await page.getByText('Your first prediction was not quite right ✗.').waitFor({ timeout: 10000 });
       await page.getByRole('link', { name: 'Lessons', exact: true }).first().click();
       await page.getByText('Your predictions: 0 of 1 right first time.').waitFor({ timeout: 2000 });
       assert.equal(await page.locator('.lesson-list li').count(), LESSONS.length);
@@ -122,6 +145,8 @@ describe('lesson flow', () => {
     const { page, errors } = await openPage(`#/lessons/${lesson.id}`);
     try {
       await page.locator('.option').first().click();
+      await page.getByRole('button', { name: 'Show me' }).click();
+      await page.locator('.check-result.pass').waitFor({ timeout: 10000 });
       await page.getByRole('link', { name: 'Lessons', exact: true }).first().click();
       const remember = page.getByRole('checkbox', { name: 'Remember my predictions on this device' });
       await remember.waitFor({ timeout: 2000 });
@@ -153,6 +178,7 @@ describe('lesson flow', () => {
     const lesson = LESSONS.find(l => l.id === 'superposition');
     const { page } = await openPage(`#/lessons/${lesson.id}`);
     try {
+      await page.locator('.option').first().click();
       await page.getByRole('button', { name: 'Check my result' }).click();
       await page.locator('.check-result.fail').waitFor({ timeout: 5000 });
       // Doing the step by hand then passes
@@ -170,6 +196,7 @@ describe('lesson flow', () => {
       await page.getByRole('button', { name: 'X', exact: true }).first().click();
       await page.waitForTimeout(500);
       await page.goto(base + '#/lessons/superposition');
+      await page.locator('.option').first().click();
       await page.getByRole('button', { name: 'Show me' }).click();
       await page.locator('.check-result.pass').waitFor({ timeout: 10000 });
       await page.goto(base + '#/lab/1');

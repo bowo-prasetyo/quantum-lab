@@ -129,7 +129,7 @@ What each size shows:
 - Quantum concepts reference
 - Automatic state restoration
 - Light and dark themes (following the device by default, or chosen in the top bar), canvases included
-- Revisiting a lesson shows your first prediction, which is the one the tally counts; "Try again (practice)" answers again without changing it
+- Revisiting a lesson shows your first prediction, which is the one the tally counts, and marks it once the check passes again; "Try again (practice)" answers again without changing it
 - A welcome on the first visit that offers the lessons or free play, and advanced views (noise, density matrix, unitary matrix, correlations, Pauli expectations, entanglement, 3D view) that the free lab reveals with one switch, or by itself once the learner reaches Part 3 of the lessons
 
 ---
@@ -543,8 +543,8 @@ One path of 25 lessons takes a learner from a single qubit to three-qubit entang
 
 - opens a lab with the right number of qubits, showing only the panels it needs
 - asks the learner to **predict** the outcome first, and keeps a tally of predictions for this session only, unless the learner chooses to remember it on this device (see [Privacy](#privacy))
-- lists the steps, with **Set up again**, **Show me** (runs the steps) and **Check my result** buttons
-- explains what happened
+- lists the steps, with **Set up again**, **Show me** (runs the steps) and **Check my result** buttons; **Show me** and **Check my result** wait until the learner has predicted
+- once the check passes, and not before, says whether the prediction was right and explains what happened: the evidence comes before the answer, as in Physica and Quantica
 
 | Part | Lessons |
 |---|---|

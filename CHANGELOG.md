@@ -10,6 +10,13 @@ Glass Qubit follows [semantic versioning](https://semver.org/). For a learning a
 
 ## Unreleased
 
+### The evidence before the answer
+
+- **A lesson says whether a prediction was right only after the evidence.** Until now, picking an option marked it right or wrong at once and opened *What happened*, before the learner had tried the lesson. That broke the family's shared principle 3, "the explanation comes after the evidence" ([docs/FAMILY.md](docs/FAMILY.md)), which Physica and Quantica follow. Now picking an option locks the prediction in ("Your prediction is locked in. Now try it, then check your result."). The options are marked, the verdict given and *What happened* opened only once **Check my result** passes, whether the learner did the steps or pressed **Show me**. A revisit shows the first prediction, unmarked, until the check passes again. *Try again (practice)* appears after that.
+- **Show me and Check my result wait for a prediction** (the product owner's choice, December 2026), with the note "Make your prediction in step 1 first." The lab itself can still be used.
+- **The tally records whether a prediction was right only with the evidence,** so the lesson list can't give the answer away either. The option picked is kept as soon as it is picked, and the tally still counts only the first prediction. `progress.js` gains `recordChoice`, tested in `tests/progress.test.js`. The browser tests check that nothing is marked, no verdict is given and *What happened* stays closed before the evidence, in every lesson.
+- New and reworded messages in English, Indonesian and Japanese: `lesson.lockedIn`, `lesson.predictFirst`, `lesson.right` and `lesson.wrong`.
+
 ### Instruments in the learner's language
 
 - **Help's link to Instruments opens it in the learner's language,** now that the page has an Indonesian and a Japanese version: `…/projects/id/` and `…/projects/ja/`, and `…/projects/` in English (and in the pseudo-locale). It still carries no tracking or query parameters. The [family document](docs/FAMILY.md) says so, with the same text as in Physica and Quantica. `tests/family.test.js` and `tests/browser/sisters.browser.test.js` check the address in every language.
