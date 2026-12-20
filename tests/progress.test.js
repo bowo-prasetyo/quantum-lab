@@ -16,7 +16,7 @@ class MemoryStorage {
 }
 
 const {
-  loadPredictions, recordPrediction, firstChoice, clearPredictions,
+  loadPredictions, recordChoice, recordPrediction, firstChoice, clearPredictions,
   isRememberingProgress, setRememberingProgress, forgetProgressOnThisDevice
 } = await import('../progress.js');
 
@@ -39,6 +39,25 @@ describe('prediction tally', () => {
     recordPrediction('bit-flip', true, 1);
     assert.deepEqual(loadPredictions(), { 'bit-flip': false });
     assert.equal(firstChoice('bit-flip'), 0);
+  });
+
+  test('keeps the choice before the evidence, without saying whether it was right', () => {
+    recordChoice('bit-flip', 0);
+    assert.equal(firstChoice('bit-flip'), 0);
+    assert.deepEqual(loadPredictions(), {}, 'no right or wrong yet, so the tally shows nothing');
+    // A second pick (practice) doesn't replace it
+    recordChoice('bit-flip', 1);
+    assert.equal(firstChoice('bit-flip'), 0);
+    // Once the evidence is in, the first choice is recorded as right or wrong
+    recordPrediction('bit-flip', false, firstChoice('bit-flip'));
+    assert.deepEqual(loadPredictions(), { 'bit-flip': false });
+    assert.equal(localStorage.length, 0, 'still session-only');
+  });
+
+  test('keeps no choice for a lesson whose prediction is already recorded', () => {
+    recordPrediction('bit-flip', true);
+    recordChoice('bit-flip', 0);
+    assert.equal(firstChoice('bit-flip'), null);
   });
 
   test('opting in moves this session’s tally onto the device', () => {

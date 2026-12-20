@@ -109,13 +109,20 @@ describe('Revisiting a lesson', () => {
   test('shows the first prediction, locked; practice answers don’t change the tally', () =>
     withPage(`#/lessons/${lesson.id}`, async page => {
       await page.locator('.option').nth(wrong).click();
-      await page.getByText('✗ Not quite.').waitFor();
+      await page.getByRole('button', { name: 'Show me' }).click();
+      await page.getByText('✗ Not quite').waitFor({ timeout: 10000 });
 
       await page.reload();
       await page.locator('h1').waitFor();
       await settle(page);
       const options = page.locator('.option');
       assert.ok(await options.nth(right).isDisabled(), 'locked');
+      assert.equal(await options.nth(wrong).getAttribute('aria-pressed'), 'true', 'first pick shown');
+      // Not marked again until this visit's evidence is in
+      assert.equal(await page.locator('.option.right, .option.wrong').count(), 0, 'not marked before the evidence');
+      assert.ok(await page.getByText('Your prediction is locked in.').isVisible());
+      await page.getByRole('button', { name: 'Show me' }).click();
+      await page.getByText('Your first prediction was not quite right ✗.').waitFor({ timeout: 10000 });
       assert.match(await options.nth(wrong).getAttribute('class'), /\bwrong\b/, 'first pick shown');
       assert.match(await options.nth(right).getAttribute('class'), /\bright\b/, 'answer shown');
       assert.equal(await options.nth(wrong).getAttribute('aria-pressed'), 'true');
@@ -137,7 +144,9 @@ describe('Revisiting a lesson', () => {
 
   test('works with predictions saved before the choice was kept', () =>
     withPage(`#/lessons/${lesson.id}`, async page => {
-      assert.ok(await page.getByText('Your first prediction was right ✓.').isVisible());
+      assert.ok(await page.locator('.option').nth(right).isDisabled(), 'locked in');
+      await page.getByRole('button', { name: 'Show me' }).click();
+      await page.getByText('Your first prediction was right ✓.').waitFor({ timeout: 10000 });
       assert.ok(await page.getByText('kept only whether it was right').isVisible());
       assert.ok(await page.locator('.option').nth(right).isDisabled());
       await page.getByRole('button', { name: 'Try again (practice)' }).click();

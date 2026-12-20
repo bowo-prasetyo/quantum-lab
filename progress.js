@@ -94,8 +94,24 @@ export function firstChoice(lessonId) {
 }
 
 /**
+ * Records which option the learner picked first in a lesson, as soon as
+ * they pick it, without saying whether it was right: that is recorded only
+ * once the lesson's evidence is in (recordPrediction), so neither the lesson
+ * nor the tally gives the answer away before the learner has tried it.
+ * Later answers (practice) don't change it.
+ */
+export function recordChoice(lessonId, choice) {
+  if (!Number.isInteger(choice)) return;
+  const choices = read(CHOICES_KEY);
+  if (lessonId in choices || lessonId in read()) return;
+  choices[lessonId] = choice;
+  set(current(), CHOICES_KEY, JSON.stringify(choices));
+}
+
+/**
  * Records the first prediction for a lesson: whether it was right and
- * which option it was. Later answers (practice) don't change it.
+ * which option it was. Called once the lesson's evidence is in. Later
+ * answers (practice) don't change it.
  */
 export function recordPrediction(lessonId, correct, choice) {
   const data = read();

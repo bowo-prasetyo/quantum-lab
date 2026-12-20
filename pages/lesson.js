@@ -7,7 +7,7 @@ import { LESSONS, PARTS, lessonById } from '../lessons.js';
 import { lessonText, partTitle } from '../content.js';
 import { sisterPageUrl } from '../family.js';
 import { evaluateChecks } from '../lesson-checks.js';
-import { loadPredictions, recordPrediction, firstChoice } from '../progress.js';
+import { loadPredictions, recordChoice, recordPrediction, firstChoice } from '../progress.js';
 import { setPref } from '../prefs.js';
 
 // Pause between steps in "Show me": 600 ms, shorter for long lessons so
@@ -36,9 +36,14 @@ export const Lesson = {
       lesson,
       chosen: null,             // index of the option picked this visit (first answer or practice)
       // The first prediction, from an earlier visit or earlier in this one:
-      // right or not (undefined if none yet), and which option (null if not known)
+      // right or not (undefined until the evidence has been seen), and which
+      // option (null if not known)
       firstCorrect: lesson ? loadPredictions()[lesson.id] : undefined,
       firstPick: lesson ? firstChoice(lesson.id) : null,
+      // Whether this visit has seen the evidence: a check that passed after
+      // the prediction. Only then are the answer and the explanation shown
+      // (predict, then evidence: docs/FAMILY.md, principle 3)
+      revealed: false,
       practice: false,          // answering again for practice; doesn't change the tally
       // The lab's state when "Check my result" (or Show me) last checked it,
       // or null; checkResult is worked out from it, so its text follows a
@@ -80,12 +85,13 @@ export const Lesson = {
     predicted() {
       return this.chosen !== null;
     },
-    answeredBefore() {
-      return this.firstCorrect !== undefined;
+    // A first prediction exists, from this visit or an earlier one
+    hasPrediction() {
+      return this.firstPick !== null || this.firstCorrect !== undefined;
     },
     // Options are locked once answered, until "Try again (practice)"
     locked() {
-      return this.predicted || (this.answeredBefore && !this.practice);
+      return this.predicted || (this.hasPrediction && !this.practice);
     },
     // The option shown as the learner's: this visit's pick, or else the first pick
     shownPick() {
@@ -95,9 +101,9 @@ export const Lesson = {
     shownRight() {
       return this.predicted ? this.chosen === this.lesson.predict.answer : this.firstCorrect;
     },
-    // The explanation is shown once the learner has predicted or succeeded
+    // The answer and the explanation are shown only after the evidence
     showResult() {
-      return this.predicted || this.answeredBefore || (this.checkResult && this.checkResult.pass);
+      return this.revealed;
     },
     usesEditor() {
       return this.lesson.panels.includes('editor');
@@ -111,6 +117,12 @@ export const Lesson = {
     }
   },
 
+  watch: {
+    checkResult(result) {
+      if (result && result.pass) this.reveal();
+    }
+  },
+
   mounted() {
     // Someone who has opened a lesson doesn't need the lab's welcome
     setPref('welcomed', true);
@@ -121,11 +133,23 @@ export const Lesson = {
     choose(i) {
       if (this.locked) return;
       this.chosen = i;
-      if (this.answeredBefore) return; // practice: the first answer stands
-      const correct = i === this.lesson.predict.answer;
-      recordPrediction(this.lesson.id, correct, i);
-      this.firstCorrect = correct;
+      if (this.hasPrediction) return; // practice: the first answer stands
+      // Kept now; whether it was right is recorded with the evidence (reveal)
+      recordChoice(this.lesson.id, i);
       this.firstPick = i;
+    },
+
+    // The evidence is in: a check passed after the prediction. Shows the
+    // answer and the explanation, and records whether the first prediction
+    // was right, so the tally can't give the answer away before the evidence
+    reveal() {
+      if (this.revealed || !this.hasPrediction) return;
+      this.revealed = true;
+      if (this.firstCorrect === undefined && this.firstPick !== null) {
+        const correct = this.firstPick === this.lesson.predict.answer;
+        recordPrediction(this.lesson.id, correct, this.firstPick);
+        this.firstCorrect = correct;
+      }
     },
 
     // Answer again without changing the recorded first prediction
@@ -215,13 +239,13 @@ export const Lesson = {
                 class="option"
                 :class="{
                   chosen: shownPick === i,
-                  right: locked && i === lesson.predict.answer,
-                  wrong: locked && shownPick === i && i !== lesson.predict.answer
+                  right: locked && revealed && i === lesson.predict.answer,
+                  wrong: locked && revealed && shownPick === i && i !== lesson.predict.answer
                 }"
                 :disabled="locked"
                 :aria-pressed="shownPick === i ? 'true' : null"
                 @click="choose(i)"
-              ><i18n-t :text="option" /><span v-if="locked && i === lesson.predict.answer" class="visually-hidden"> {{ $t('lesson.rightAnswer') }}</span><span v-if="locked && shownPick === i && i !== lesson.predict.answer" class="visually-hidden"> {{ $t('lesson.yourAnswer') }}</span></button>
+              ><i18n-t :text="option" /><span v-if="locked && revealed && i === lesson.predict.answer" class="visually-hidden"> {{ $t('lesson.rightAnswer') }}</span><span v-if="locked && revealed && shownPick === i && i !== lesson.predict.answer" class="visually-hidden"> {{ $t('lesson.yourAnswer') }}</span></button>
             </div>
 
             <!-- Practice answer -->
@@ -232,20 +256,23 @@ export const Lesson = {
               <p class="caption">{{ $t('lesson.practiceNote') }}</p>
             </template>
 
-            <!-- First answer, just now -->
-            <p v-else-if="predicted" class="verdict" role="status">
+            <!-- First answer, just now, once the evidence is in -->
+            <p v-else-if="predicted && revealed" class="verdict" role="status">
               {{ $t(shownRight ? 'lesson.right' : 'lesson.wrong') }}
             </p>
 
-            <!-- First answer, on an earlier visit -->
-            <p v-else-if="answeredBefore" class="verdict revisit">
+            <!-- First answer, on an earlier visit, once the evidence is in -->
+            <p v-else-if="hasPrediction && revealed" class="verdict revisit" role="status">
               {{ $t(shownRight ? 'lesson.firstRight' : 'lesson.firstWrong') }}
               <span v-if="firstPick === null" class="caption">{{ $t('lesson.keptOnly') }}</span>
             </p>
 
+            <!-- Predicted, but the evidence isn't in yet: nothing is given away -->
+            <p v-else-if="hasPrediction" class="verdict" role="status">{{ $t('lesson.lockedIn') }}</p>
+
             <p v-else class="caption">{{ $t('lesson.pick') }}</p>
 
-            <button v-if="locked" class="secondary practice-button" @click="practiseAgain">{{ $t('lesson.practise') }}</button>
+            <button v-if="locked && revealed" class="secondary practice-button" @click="practiseAgain">{{ $t('lesson.practise') }}</button>
           </div>
         </div>
 
@@ -265,9 +292,10 @@ export const Lesson = {
               <ol>
                 <i18n-t v-for="(step, i) in text.steps" :key="i" :text="step" tag="li" />
               </ol>
+              <p v-if="!hasPrediction" class="caption predict-first">{{ $t('lesson.predictFirst') }}</p>
               <button :disabled="busy" @click="setUp">{{ $t('lesson.setUp') }}</button>
-              <button :disabled="busy || !lesson.ops.length" @click="showMe">{{ $t('lesson.showMe') }}</button>
-              <button :disabled="busy" @click="check">{{ $t('lesson.check') }}</button>
+              <button :disabled="busy || !hasPrediction || !lesson.ops.length" @click="showMe">{{ $t('lesson.showMe') }}</button>
+              <button :disabled="busy || !hasPrediction" @click="check">{{ $t('lesson.check') }}</button>
 
               <div v-if="checkResult" class="check-result" :class="checkResult.pass ? 'pass' : 'fail'" role="status">
                 <i18n-t v-if="checkResult.pass" k="lesson.pass" tag="p" />

@@ -69,6 +69,7 @@ describe('Language', () => {
       assert.equal(await page.locator('h1').first().textContent(), 'Membalik bit');
       assert.equal(await page.locator('.workbench-side ol li').nth(1).textContent(), 'Tekan Ukur semua.');
       assert.equal(await page.getByRole('button', { name: 'Ukur semua', exact: true }).count(), 1, 'the step names a real button');
+      await page.locator('.option').first().click();
       await page.getByRole('button', { name: 'Tunjukkan', exact: true }).click();
       const result = page.locator('.check-result');
       await result.waitFor();
@@ -95,6 +96,7 @@ describe('Language', () => {
       assert.equal(await page.locator('h1').first().textContent(), 'ビット反転');
       assert.equal(await page.locator('.workbench-side ol li').nth(1).textContent(), 'すべて測定を押します。');
       assert.equal(await page.getByRole('button', { name: 'すべて測定', exact: true }).count(), 1, 'the step names a real button');
+      await page.locator('.option').first().click();
       await page.getByRole('button', { name: 'お手本', exact: true }).click();
       const result = page.locator('.check-result');
       await result.waitFor();
@@ -169,6 +171,7 @@ describe('Language', () => {
 
   test('a lesson’s check results follow a change of language', () =>
     withPage('?lang=en-XA#/lessons/bit-flip', async page => {
+      await page.locator('.option').first().click();
       await page.getByRole('button', { name: /Šĥöŵ ɱé/ }).click();
       const result = page.locator('.check-result');
       await result.waitFor();
