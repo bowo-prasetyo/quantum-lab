@@ -25,7 +25,7 @@ It merges three earlier simulators, [1 qubit](https://github.com/bowo-prasetyo/q
 
 ## Status
 
-**Current version: 1.0.0**, the first release. See [CHANGELOG.md](CHANGELOG.md).
+**Current version: 1.1.0**. See [CHANGELOG.md](CHANGELOG.md).
 
 | Merge plan phase | Status |
 |---|---|

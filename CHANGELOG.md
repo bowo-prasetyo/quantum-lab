@@ -8,7 +8,11 @@ Glass Qubit follows [semantic versioning](https://semver.org/). For a learning a
 - **Minor** (1.1.0): something new, such as a lesson, a view or a language.
 - **Patch** (1.0.1): fixes and corrections.
 
-## Unreleased
+## 1.1.0 (2026-12-21)
+
+### Citation
+
+- **`CITATION.cff` describes the app for citation:** its title, a short abstract, its author, licence, source and live site. GitHub shows it as "Cite this repository", and Zenodo uses it to archive each GitHub Release with a DOI.
 
 ### The evidence before the answer
 
