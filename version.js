@@ -3,6 +3,6 @@
 //
 // When releasing: change it here and in package.json, and add a section for
 // it at the top of CHANGELOG.md. tests/version.test.js checks all three agree.
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 export const CHANGELOG_URL = 'https://github.com/bowo-prasetyo/quantum-lab/blob/main/CHANGELOG.md';

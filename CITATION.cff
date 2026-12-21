@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file, or cite the archived version you used."
+type: software
+title: "Glass Qubit: a 1-, 2- and 3-qubit quantum computing lab"
+abstract: "Glass Qubit is a free, browser-based lab for learning how a quantum computer works: apply gates to one, two or three qubits and see every effect at once. Its lessons ask for a prediction before showing the result. It runs in English, Indonesian and Japanese, needs no install or account, and nothing leaves the browser."
+authors:
+  - given-names: Bowo
+    family-names: Prasetyo
+repository-code: "https://github.com/bowo-prasetyo/quantum-lab"
+url: "https://bowo-prasetyo.github.io/quantum-lab/"
+license: MIT
+keywords:
+  - "physics education"
+  - "quantum computing"
+  - "qubit"
+  - "interactive simulation"
+  - "quantum gates"
